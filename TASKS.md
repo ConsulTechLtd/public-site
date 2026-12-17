@@ -92,11 +92,15 @@ committed with schema-valid placeholder values.
 
 - [x] CV received (kept out of the repo — offered by email on request) +
       LinkedIn URL confirmed
-- [x] Logo (JPEG supplied; SVG planned) + brand colours (hex) + font
-      preference (Glacial Indifference / Montserrat — both free/licensable)
+- [x] Logo: JPEG supplied by owner; hand-checked SVG traced from it
+      (`public/brand/logo.svg`, mark only, no pinstripes). Header/OG/favicon
+      integration lands with Task 5.
+- [x] Brand colours (navy/gold hex in `content/brand.json`) + font
+      preference (Glacial Indifference / Montserrat, both OFL-licensed)
 - [x] Company registration number + registered office (for `/legal`)
 - [x] Contact email address: `contact@consultechltd.co.uk` Google group set
       up by owner (2026-12-17); confirm it receives mail before launch
 - [ ] DNS management for `consultechltd.co.uk` (who/where records live)
 - [ ] Confirm repo is public; toggle Pages source to GitHub Actions
-- [ ] NDA constraints on client names; drafts vs placeholders for content
+- [x] NDA constraints: none (owner confirmed 2026-12-17); client and
+      employer names may be published
