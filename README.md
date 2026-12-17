@@ -1,2 +1,3 @@
-# public-site
-The public wesite for www.consultechltd.co.uk
+# Consul Tech Ltd Public Website
+
+The public website for [www.consultechltd.co.uk](www.consultechltd.co.uk).
