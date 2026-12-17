@@ -1,0 +1,10 @@
+# Build output and dependencies
+node_modules
+.next
+out
+dist
+package-lock.json
+
+# Generated files — rewritten by tooling, not by hand
+AGENTS.md
+next-env.d.ts
