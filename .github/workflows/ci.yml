@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancel superseded runs on the same ref.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, format, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Aggregate gate: tsc --noEmit + eslint + prettier --check + vitest.
+      # The vitest suite also validates every file in content/ against the
+      # Zod schemas, so bad content fails here.
+      - run: npm run check
+      # Static export must succeed: catches export-incompatible APIs early.
+      - name: Build (static export)
+        run: npx next build

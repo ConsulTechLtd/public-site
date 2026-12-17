@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+# Deploys only from main, only after CI has passed on that commit.
+on:
+  push:
+    branches: [main]
+
+# Required by the official Pages actions (ADR 0003).
+permissions:
+  pages: write
+  id-token: write
+
+# One deployment at a time; do not cancel an in-flight deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# Only deploy if CI succeeded on this exact commit.
+# (Branch protection with a required "check" status is belt-and-braces;
+#  this workflow-level guard works without it.)
+jobs:
+  wait-for-ci:
+    name: Wait for CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check CI status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          conclusion=""
+          for attempt in $(seq 1 30); do
+            conclusion=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/check-runs?check_name=check" \
+              --jq '.check_runs[0].status + " " + (.check_runs[0].conclusion // "")')
+            echo "CI status: $conclusion"
+            case "$conclusion" in
+              "completed success") exit 0 ;;
+              "completed "*) exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "Timed out waiting for CI"
+          exit 1
+
+  deploy:
+    name: Build and deploy
+    needs: wait-for-ci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build (static export)
+        run: npx next build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -54,8 +54,8 @@ green.
 
 ## Task 4 — CI & deployment
 
-- [ ] `ci.yml`: typecheck + lint + test + build on push/PR (Node 22)
-- [ ] `deploy.yml`: official Pages actions, `main` only, after CI green
+- [x] `ci.yml`: typecheck + lint + test + build on push/PR (Node 22)
+- [x] `deploy.yml`: official Pages actions, `main` only, gated on CI green
 - [ ] Owner: repo Settings → Pages → Source → **GitHub Actions**
 - [ ] Owner: DNS records for `consultechltd.co.uk` (instructions provided in
       task PR)
