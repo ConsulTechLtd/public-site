@@ -1,0 +1,20 @@
+{
+  "_comment": "DRAFT COPY written by the engineer — please review and edit the wording. Add or remove services as needed.",
+  "services": [
+    {
+      "slug": "software-development",
+      "title": "Software Development",
+      "summary": "Hands-on delivery of web applications and APIs — from architecture through to production — with a bias for simple, maintainable, well-tested code."
+    },
+    {
+      "slug": "technical-leadership",
+      "title": "Technical Leadership",
+      "summary": "Guiding engineering teams on architecture, code quality, testing and delivery practice, without the overhead of a full-time senior hire."
+    },
+    {
+      "slug": "technical-management",
+      "title": "Technical Management",
+      "summary": "Steering engineering teams and delivery: planning, stakeholder communication, and growing the people around the work."
+    }
+  ]
+}

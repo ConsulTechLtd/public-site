@@ -1,0 +1,19 @@
+{
+  "_comment": "PLACEHOLDER VALUES — replace with real details per docs/owner-input.md. Validated at build time.",
+  "company": {
+    "name": "Consul Tech Ltd",
+    "registrationNumber": "12345678",
+    "registeredOffice": "Placeholder Street, Manchester, M1 0AA",
+    "vatNumber": null
+  },
+  "location": "Manchester, United Kingdom",
+  "contact": {
+    "email": "hello@consultechltd.co.uk",
+    "phone": null
+  },
+  "socials": {
+    "linkedin": "https://www.linkedin.com/in/your-profile",
+    "github": "https://github.com/ConsulTechLtd",
+    "extra": []
+  }
+}

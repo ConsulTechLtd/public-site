@@ -1,0 +1,15 @@
+{
+  "_comment": "PLACEHOLDER palette (slate/blue) — replace hex values with your brand colours. Fonts: null = engineer's choice. See docs/owner-input.md.",
+  "colors": {
+    "primary": "#0F172A",
+    "accent": "#2563EB",
+    "background": "#FFFFFF",
+    "surface": "#F1F5F9",
+    "text": "#0F172A",
+    "textMuted": "#64748B"
+  },
+  "fonts": {
+    "heading": null,
+    "body": null
+  }
+}
