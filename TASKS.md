@@ -1,0 +1,91 @@
+# Build tasks — Consul Tech Ltd public site
+
+Decisions are recorded in [`docs/adr/`](docs/adr/). Status legend: `[ ]` todo ·
+`[~]` in progress · `[x]` done.
+
+## Task 0 — Decisions & project foundation
+
+- [x] Ratify stack decisions with owner (content format, page set, contact
+      method — 2026-12-17)
+- [x] Record architecture decisions as ADRs 0001–0004
+- [ ] Owner (optional): install GitHub CLI (`winget install GitHub.cli`) so
+      tasks can be tracked as issues/PRs
+
+## Task 1 — Test & tooling foundation
+
+- [ ] Add Vitest with config and scripts: `test`, `test:watch`, `typecheck`
+- [ ] Add aggregate `check` script (typecheck + lint + test)
+- [ ] Add Prettier; align with existing ESLint config
+- [ ] First tests green locally (sanity + one real unit test of upcoming code)
+
+**Acceptance:** `npm run check` passes; scripts are CI-ready.
+
+## Task 2 — Content layer (functionality first)
+
+- [ ] Zod schemas + inferred types: `PortfolioProject`, `Testimonial`,
+      `Profile`, `Service`
+- [ ] Loader: `content/` → typed data (gray-matter parse, Zod validate,
+      sort, tag filter); precise errors naming file + field
+- [ ] `marked` rendering for case-study bodies
+- [ ] Unit tests: valid/invalid fixtures, loader behaviour, helpers
+- [ ] Content validity suite: run real loaders against real `content/`
+- [ ] Placeholder content: 2–3 case studies, 2–3 testimonials, profile
+      (clearly marked until real data arrives)
+
+**Acceptance:** build fails with a precise error on invalid content; all tests
+green.
+
+## Task 3 — Pages & routing
+
+- [ ] `next.config.ts`: `output: 'export'`; disable `cacheComponents` and
+      `partialPrefetching` (unsupported with static export)
+- [ ] Root layout: header nav, footer, default metadata
+- [ ] Routes: `/`, `/portfolio`, `/portfolio/[slug]`
+      (`generateStaticParams`), `/testimonials`, `/about`, `/services`,
+      `/contact`, `/legal`, custom `not-found`
+- [ ] `public/CNAME` + `public/.nojekyll`
+- [ ] `app/sitemap.ts`, `app/robots.ts`, per-page metadata
+- [ ] Verify `next build` emits `out/` with every route prerendered
+
+**Acceptance:** static export succeeds; all routes present in `out/`.
+
+## Task 4 — CI & deployment
+
+- [ ] `ci.yml`: typecheck + lint + test + build on push/PR (Node 22)
+- [ ] `deploy.yml`: official Pages actions, `main` only, after CI green
+- [ ] Owner: repo Settings → Pages → Source → **GitHub Actions**
+- [ ] Owner: DNS records for `consultechltd.co.uk` (instructions provided in
+      task PR)
+- [ ] Verify live deploy: custom domain, HTTPS, `404.html`, extensionless URL
+      behaviour (fallback: `trailingSlash: true`)
+
+**Acceptance:** site live on the custom domain; `github.io` preview still works.
+
+## Task 5 — UI & brand *(blocked on brand assets)*
+
+- [ ] Brand tokens (colours, fonts) → Tailwind theme; integrate logo
+- [ ] Component polish: project cards, quote wall, nav incl. mobile
+- [ ] Prose/typography styling for rendered markdown
+- [ ] Responsive + accessibility pass: semantic HTML, contrast, focus states,
+      skip link
+
+**Acceptance:** brand applied; Lighthouse accessibility/best-practices clean.
+
+## Task 6 — Content population & SEO polish *(blocked on owner inputs)*
+
+- [ ] Real CV → `/about` + `public/cv.pdf` download
+- [ ] Real testimonials and case studies replace placeholders
+- [ ] OpenGraph image + final metadata sweep
+- [ ] Lighthouse performance pass
+
+**Acceptance:** no placeholder content remains; site is production-ready.
+
+## Awaiting owner input (not blocking Tasks 1–4)
+
+- [ ] CV (PDF into repo, e.g. `docs/cv.pdf`, or pasted as text) + LinkedIn URL
+- [ ] Logo (SVG preferred) + brand colours (hex) + font preference
+- [ ] Company registration number + registered office (for `/legal`)
+- [ ] Contact email address (and whether it exists / MX is set up)
+- [ ] DNS management for `consultechltd.co.uk` (who/where records live)
+- [ ] Confirm repo is public; toggle Pages source to GitHub Actions
+- [ ] NDA constraints on client names; drafts vs placeholders for content
