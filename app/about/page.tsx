@@ -23,19 +23,17 @@ export default function AboutPage() {
 
       <div className="mt-10 rounded-lg border p-5">
         <h2 className="font-medium">Curriculum Vitae</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Full employment history and achievements.
+        <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+          I&apos;m happy to share a copy of my CV — including the full project
+          history and references — with prospective clients and recruiters. Just
+          ask:
         </p>
         <a
-          href="/cv.pdf"
+          href={`mailto:${site.contact.email}?subject=${encodeURIComponent("CV request")}`}
           className="mt-3 inline-block rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium"
-          download
         >
-          Download CV (PDF)
+          Email me for my CV
         </a>
-        <p className="mt-3 text-xs text-muted-foreground">
-          Company: {site.company.name} · {site.location}
-        </p>
       </div>
     </div>
   );

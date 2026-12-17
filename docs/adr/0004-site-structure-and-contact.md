@@ -14,20 +14,21 @@ engineering quality through the codebase itself. The site is fully static.
 
 Pages:
 
-| Route               | Purpose                                                                  |
-| ------------------- | ------------------------------------------------------------------------ |
-| `/`                 | Hero: owner + company summary, featured work, testimonial teaser, CTA    |
-| `/portfolio`        | Index of case studies (tagged, sortable)                                 |
-| `/portfolio/[slug]` | Case study: context → approach → outcome, stack, links                   |
-| `/testimonials`     | Quote wall; entries added manually as files                              |
-| `/about`            | Deeper bio, skills, career timeline, CV download                         |
-| `/services`         | What the consultancy offers (dev contracts, tech leadership, management) |
-| `/contact`          | Email + LinkedIn + GitHub                                                |
-| `/legal`            | Company registration number, registered office, copyright                |
-| `404`               | Custom not-found (GitHub Pages serves `404.html` automatically)          |
+| Route               | Purpose                                                                      |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `/`                 | Hero: owner + company summary, featured work, testimonial teaser, CTA        |
+| `/portfolio`        | Index of case studies (tagged, sortable)                                     |
+| `/portfolio/[slug]` | Case study: context → approach → outcome, stack, links                       |
+| `/testimonials`     | Quote wall; entries added manually as files                                  |
+| `/about`            | Deeper bio, skills, career timeline; CV available on request (not published) |
+| `/services`         | What the consultancy offers (dev contracts, tech leadership, management)     |
+| `/contact`          | Email + LinkedIn + GitHub                                                    |
+| `/legal`            | Company registration number, registered office, copyright                    |
+| `404`               | Custom not-found (GitHub Pages serves `404.html` automatically)              |
 
-- The CV is maintained as a **PDF in `public/`** with a download link from
-  `/about`. A single source of truth; no HTML/PDF duplication.
+- The CV is **not published** (owner decision, 2026-12-17: security/personal
+  data). `/about` invites prospective clients and recruiters to email for a
+  copy. The CV itself lives outside the repo.
 - **Contact mechanism: `mailto:` links plus social profiles.** No third-party
   form service: zero dependencies, no data processor, full control. Can be
   revisited if form UX proves important.

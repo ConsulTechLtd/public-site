@@ -1,15 +1,15 @@
 {
-  "_comment": "PLACEHOLDER palette (slate/blue) — replace hex values with your brand colours. Fonts: null = engineer's choice. See docs/owner-input.md.",
+  "_comment": "Brand palette 2026-12-17: navy primary + gold accent from the logo. Neutrals tuned to the navy family. Accent used sparingly (UI decision, Task 5).",
   "colors": {
-    "primary": "#0F172A",
-    "accent": "#2563EB",
+    "primary": "#050D3E",
+    "accent": "#AF904D",
     "background": "#FFFFFF",
-    "surface": "#F1F5F9",
-    "text": "#0F172A",
-    "textMuted": "#64748B"
+    "surface": "#F2F4FA",
+    "text": "#0B1130",
+    "textMuted": "#5A6178"
   },
   "fonts": {
-    "heading": null,
-    "body": null
+    "heading": "Glacial Indifference",
+    "body": "Montserrat"
   }
 }

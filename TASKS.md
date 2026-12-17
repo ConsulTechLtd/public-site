@@ -90,10 +90,14 @@ Full format spec, examples and hand-over options:
 [`docs/owner-input.md`](docs/owner-input.md). All template files are
 committed with schema-valid placeholder values.
 
-- [ ] CV (PDF into repo, e.g. `docs/cv.pdf`, or pasted as text) + LinkedIn URL
-- [ ] Logo (SVG preferred) + brand colours (hex) + font preference
-- [ ] Company registration number + registered office (for `/legal`)
-- [ ] Contact email address (and whether it exists / MX is set up)
+- [x] CV received (kept out of the repo — offered by email on request) +
+      LinkedIn URL confirmed
+- [x] Logo (JPEG supplied; SVG planned) + brand colours (hex) + font
+      preference (Glacial Indifference / Montserrat — both free/licensable)
+- [x] Company registration number + registered office (for `/legal`)
+- [ ] Contact email address (and whether it exists / MX is set up) —
+      `hello@consultechltd.co.uk` in `site.json`; owner considering a
+      public-facing alias via Google Workspace
 - [ ] DNS management for `consultechltd.co.uk` (who/where records live)
 - [ ] Confirm repo is public; toggle Pages source to GitHub Actions
 - [ ] NDA constraints on client names; drafts vs placeholders for content

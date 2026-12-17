@@ -123,12 +123,12 @@ Only publish quotes with the author's permission, and check whether they want
 their company name/logo shown. Filename convention: the person's name as a
 slug, e.g. `jane-doe.md`.
 
-### `public/cv.pdf`
+### CV — not published
 
-- Exact filename `cv.pdf`; served at `/cv.pdf` and linked from `/about`.
-- To update your CV later, replace the file (keeping the name).
-- Optional but helpful: also add a text export at `docs/cv-source.md` so the
-  About page copy can be transcribed accurately.
+The CV is **not** committed to the repo (owner decision 2026-12-17: personal
+data / security). `/about` invites clients and recruiters to email for a copy.
+If you'd like the About-page bio reviewed against the CV, send the PDF in
+chat and I'll transcribe from it — the file itself never enters the repo.
 
 ### `public/brand/`
 
@@ -141,7 +141,8 @@ slug, e.g. `jane-doe.md`.
 
 ### Needed before launch (Tasks 5–6)
 
-- [ ] CV → `public/cv.pdf` (optional text export → `docs/cv-source.md`)
+- [ ] CV: **not published** — kept out of the repo; `/about` offers it by
+      email on request (decided 2026-12-17)
 - [ ] LinkedIn URL → `content/site.json`
 - [ ] GitHub URL (personal or org?) → `content/site.json`
 - [ ] Company registration number → `content/site.json`

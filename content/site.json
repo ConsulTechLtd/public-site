@@ -1,9 +1,9 @@
 {
-  "_comment": "PLACEHOLDER VALUES — replace with real details per docs/owner-input.md. Validated at build time.",
+  "_comment": "Company facts — real values as of 2026-12-17. Validated at build time.",
   "company": {
     "name": "Consul Tech Ltd",
-    "registrationNumber": "12345678",
-    "registeredOffice": "Placeholder Street, Manchester, M1 0AA",
+    "registrationNumber": "17493820",
+    "registeredOffice": "Bartle House, 9 Oxford Court, Manchester, England, M2 3WQ",
     "vatNumber": null
   },
   "location": "Manchester, United Kingdom",
@@ -12,7 +12,7 @@
     "phone": null
   },
   "socials": {
-    "linkedin": "https://www.linkedin.com/in/your-profile",
+    "linkedin": "https://www.linkedin.com/in/armin-pudic/",
     "github": "https://github.com/ConsulTechLtd",
     "extra": []
   }
