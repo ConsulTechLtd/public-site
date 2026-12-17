@@ -20,10 +20,16 @@ describe("formatYearMonth", () => {
 
 describe("formatPeriod", () => {
   it("formats a completed range", () => {
-    expect(formatPeriod("2025-01", "2025-06")).toBe("January 2025 – June 2025");
+    expect(formatPeriod("2025-01", "2025-06")).toBe(
+      "January 2025 to June 2025",
+    );
   });
 
-  it("ends at Present for ongoing projects", () => {
-    expect(formatPeriod("2025-01", null)).toBe("January 2025 – Present");
+  it("reads 'Since ...' for ongoing projects", () => {
+    expect(formatPeriod("2025-01", null)).toBe("Since January 2025");
+  });
+
+  it("falls back to Present without a start", () => {
+    expect(formatPeriod(null, null)).toBe("Present");
   });
 });

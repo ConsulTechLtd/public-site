@@ -1,10 +1,10 @@
 {
-  "_comment": "DRAFT COPY written by the engineer — please review and edit the wording. Add or remove services as needed.",
+  "_comment": "DRAFT COPY written by the engineer: please review and edit the wording. Add or remove services as needed.",
   "services": [
     {
       "slug": "software-development",
       "title": "Software Development",
-      "summary": "Hands-on delivery of web applications and APIs — from architecture through to production — with a bias for simple, maintainable, well-tested code."
+      "summary": "Hands-on delivery of web applications and APIs, from architecture through to production, with a bias for simple, maintainable, well-tested code."
     },
     {
       "slug": "technical-leadership",

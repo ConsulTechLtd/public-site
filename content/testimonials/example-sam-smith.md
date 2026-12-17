@@ -6,5 +6,5 @@ date: "2025-04"
 featured: false
 ---
 
-Placeholder testimonial — one quote per file; attribution lives in the
+Placeholder testimonial. One quote per file; attribution lives in the
 frontmatter above.

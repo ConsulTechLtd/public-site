@@ -95,9 +95,8 @@ committed with schema-valid placeholder values.
 - [x] Logo (JPEG supplied; SVG planned) + brand colours (hex) + font
       preference (Glacial Indifference / Montserrat — both free/licensable)
 - [x] Company registration number + registered office (for `/legal`)
-- [ ] Contact email address (and whether it exists / MX is set up) —
-      `hello@consultechltd.co.uk` in `site.json`; owner considering a
-      public-facing alias via Google Workspace
+- [x] Contact email address: `contact@consultechltd.co.uk` Google group set
+      up by owner (2026-12-17); confirm it receives mail before launch
 - [ ] DNS management for `consultechltd.co.uk` (who/where records live)
 - [ ] Confirm repo is public; toggle Pages source to GitHub Actions
 - [ ] NDA constraints on client names; drafts vs placeholders for content

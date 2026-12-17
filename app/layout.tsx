@@ -19,7 +19,7 @@ const site = loadSite();
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.company.name} — ${site.location}`,
+    default: `${site.company.name}, ${site.location}`,
     template: `%s | ${site.company.name}`,
   },
   description:

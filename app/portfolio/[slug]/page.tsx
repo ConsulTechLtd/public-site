@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatPeriod, formatYearMonth } from "@/lib/format";
+import { formatPeriod } from "@/lib/format";
 import { loadPortfolio, renderMarkdown } from "@/lib/content";
 
 type CaseStudyParams = { slug: string };
@@ -59,10 +59,7 @@ export default async function CaseStudyPage({
           </div>
           <div className="flex gap-1">
             <dt className="font-medium text-foreground">Period:</dt>
-            <dd>
-              {formatPeriod(project.start, project.end)}
-              {project.end ? "" : ` (since ${formatYearMonth(project.start)})`}
-            </dd>
+            <dd>{formatPeriod(project.start, project.end)}</dd>
           </div>
         </dl>
         {project.stack && project.stack.length > 0 && (

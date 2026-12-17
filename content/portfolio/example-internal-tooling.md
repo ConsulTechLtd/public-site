@@ -1,6 +1,6 @@
 ---
 title: "Example: Internal Developer Tooling"
-summary: "Second placeholder case study — replace with a real project."
+summary: "Second placeholder case study. Replace with a real project."
 client: "Confidential"
 role: "Technical Lead"
 start: "2024-03"

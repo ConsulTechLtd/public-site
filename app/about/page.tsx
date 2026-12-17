@@ -24,8 +24,8 @@ export default function AboutPage() {
       <div className="mt-10 rounded-lg border p-5">
         <h2 className="font-medium">Curriculum Vitae</h2>
         <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-          I&apos;m happy to share a copy of my CV — including the full project
-          history and references — with prospective clients and recruiters. Just
+          I&apos;m happy to share a copy of my CV, including the full project
+          history and references, with prospective clients and recruiters. Just
           ask:
         </p>
         <a

@@ -7,8 +7,8 @@ headshot: null
 ---
 
 I'm a principal engineer and delivery consultant with ten years' experience
-across full-stack ecosystems — React, TypeScript, Next.js, React Native,
-Java and C# .NET — and a track record in high-pressure environments ranging
+across full-stack ecosystems: React, TypeScript, Next.js, React Native,
+Java and C# .NET, with a track record in high-pressure environments ranging
 from Tier 1 fintech to large-scale enterprise legacy migrations.
 
 Most recently, as Engineering Manager and Technical Delivery Lead at
@@ -24,13 +24,13 @@ lending engine, leading a greenfield React Native commerce application
 processing over £250k per week, recovering a failing mobile app mid-flight,
 and driving a large-scale EmberJS-to-Next.js migration.
 
-What I do best is step into complex, high-stakes situations — audit a failing
-architecture, scale delivery velocity, align systems with product strategy —
-while mentoring the engineers around the work. I pair hands-on engineering
+What I do best is step into complex, high-stakes situations: audit a failing
+architecture, scale delivery velocity, align systems with product strategy,
+all while mentoring the engineers around the work. I pair hands-on engineering
 execution with the management capability to turn teams around and optimise
 developer experience.
 
 Through Consul Tech Ltd I take on contract engagements in software
 development, technical leadership and technical management. Full project
-history, client testimonials and references are available on request —
-just [get in touch](/contact).
+history, client testimonials and references are available on request; just
+[get in touch](/contact).

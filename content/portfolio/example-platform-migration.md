@@ -1,6 +1,6 @@
 ---
 title: "Example: Cloud Platform Migration"
-summary: "Placeholder case study showing the format — replace with a real project (see docs/owner-input.md)."
+summary: "Placeholder case study showing the format. Replace with a real project (see docs/owner-input.md)."
 client: "Example Client Ltd"
 role: "Lead Software Engineer"
 start: "2025-01"
@@ -24,5 +24,5 @@ worked with the team.
 
 ## Outcome
 
-Placeholder. Describe the result — quantify where possible (latency, cost,
+Placeholder. Describe the result. Quantify where possible (latency, cost,
 delivery time, revenue).

@@ -1,6 +1,18 @@
 # Owner input guide
 
-Everything you need to provide for the site lives in a fixed set of files,
+## Copy & style rules (owner, 2026-12-17)
+
+These apply to all public-facing copy (content files, page text, metadata):
+
+- **British English** throughout (optimise, organisation, behaviour...).
+- **No em dashes (—) or en dashes (–) in public copy.** The owner considers
+  them an AI-writing tell. Use commas, colons, full stops, parentheses, or
+  restructure the sentence. (Code comments and internal docs are exempt;
+  the rule is about what the public reads.)
+- Sentence-case headings and taglines; avoid Title Case "shouting".
+
+## Everything you need to provide for the site lives in a fixed set of files,
+
 documented here. Principles:
 
 - **Nothing owner-specific is hardcoded in components.** All facts, copy and
