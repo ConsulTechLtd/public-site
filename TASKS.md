@@ -11,26 +11,27 @@ Decisions are recorded in [`docs/adr/`](docs/adr/). Status legend: `[ ]` todo ·
 - [ ] Owner (optional): install GitHub CLI (`winget install GitHub.cli`) so
       tasks can be tracked as issues/PRs
 
-## Task 1 — Test & tooling foundation
+## Task 1 — Test & tooling foundation ✅ (2026-12-17)
 
-- [ ] Add Vitest with config and scripts: `test`, `test:watch`, `typecheck`
-- [ ] Add aggregate `check` script (typecheck + lint + test)
-- [ ] Add Prettier; align with existing ESLint config
-- [ ] First tests green locally (sanity + one real unit test of upcoming code)
+- [x] Add Vitest with config and scripts: `test`, `test:watch`, `typecheck`
+- [x] Add aggregate `check` script (typecheck + lint + format:check + test)
+- [x] Add Prettier; align with existing ESLint config
+- [x] First tests green locally — 42 tests (content layer landed early, see
+      Task 2)
 
 **Acceptance:** `npm run check` passes; scripts are CI-ready.
 
-## Task 2 — Content layer (functionality first)
+## Task 2 — Content layer (functionality first) ✅ (2026-12-17)
 
-- [ ] Zod schemas + inferred types: `PortfolioProject`, `Testimonial`,
-      `Profile`, `Service`
-- [ ] Loader: `content/` → typed data (gray-matter parse, Zod validate,
+- [x] Zod schemas + inferred types: `PortfolioProject`, `Testimonial`,
+      `Profile`, `Service`, `Site`, `Brand`
+- [x] Loader: `content/` → typed data (gray-matter parse, Zod validate,
       sort, tag filter); precise errors naming file + field
-- [ ] `marked` rendering for case-study bodies
-- [ ] Unit tests: valid/invalid fixtures, loader behaviour, helpers
-- [ ] Content validity suite: run real loaders against real `content/`
-- [ ] Placeholder content: 2–3 case studies, 2–3 testimonials, profile
-      (clearly marked until real data arrives)
+- [x] `marked` rendering for case-study bodies
+- [x] Unit tests: valid/invalid fixtures, loader behaviour, helpers
+- [x] Content validity suite: run real loaders against real `content/`
+- [x] Placeholder content: 2 case studies, 2 testimonials, profile +
+      site/brand/services templates (clearly marked until real data arrives)
 
 **Acceptance:** build fails with a precise error on invalid content; all tests
 green.
@@ -61,7 +62,7 @@ green.
 
 **Acceptance:** site live on the custom domain; `github.io` preview still works.
 
-## Task 5 — UI & brand *(blocked on brand assets)*
+## Task 5 — UI & brand _(blocked on brand assets)_
 
 - [ ] Brand tokens (colours, fonts) → Tailwind theme; integrate logo
 - [ ] Component polish: project cards, quote wall, nav incl. mobile
@@ -71,7 +72,7 @@ green.
 
 **Acceptance:** brand applied; Lighthouse accessibility/best-practices clean.
 
-## Task 6 — Content population & SEO polish *(blocked on owner inputs)*
+## Task 6 — Content population & SEO polish _(blocked on owner inputs)_
 
 - [ ] Real CV → `/about` + `public/cv.pdf` download
 - [ ] Real testimonials and case studies replace placeholders
@@ -81,6 +82,10 @@ green.
 **Acceptance:** no placeholder content remains; site is production-ready.
 
 ## Awaiting owner input (not blocking Tasks 1–4)
+
+Full format spec, examples and hand-over options:
+[`docs/owner-input.md`](docs/owner-input.md). All template files are
+committed with schema-valid placeholder values.
 
 - [ ] CV (PDF into repo, e.g. `docs/cv.pdf`, or pasted as text) + LinkedIn URL
 - [ ] Logo (SVG preferred) + brand colours (hex) + font preference
