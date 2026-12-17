@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { loadServices } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Software development, technical leadership and technical management " +
+    "consultancy services.",
+};
+
+export default function ServicesPage() {
+  const services = loadServices();
+  return (
+    <div>
+      <h1 className="text-3xl font-semibold tracking-tight">Services</h1>
+      <ul className="mt-8 flex flex-col gap-6">
+        {services.map((service) => (
+          <li key={service.slug} className="rounded-lg border p-6">
+            <h2 className="text-lg font-medium">{service.title}</h2>
+            <p className="mt-2 max-w-prose text-muted-foreground">
+              {service.summary}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

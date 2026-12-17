@@ -36,17 +36,19 @@ Decisions are recorded in [`docs/adr/`](docs/adr/). Status legend: `[ ]` todo ·
 **Acceptance:** build fails with a precise error on invalid content; all tests
 green.
 
-## Task 3 — Pages & routing
+## Task 3 — Pages & routing ✅ (2026-12-17)
 
-- [ ] `next.config.ts`: `output: 'export'`; disable `cacheComponents` and
+- [x] `next.config.ts`: `output: 'export'`; disable `cacheComponents` and
       `partialPrefetching` (unsupported with static export)
-- [ ] Root layout: header nav, footer, default metadata
-- [ ] Routes: `/`, `/portfolio`, `/portfolio/[slug]`
+- [x] Root layout: header nav, footer, default metadata
+- [x] Routes: `/`, `/portfolio`, `/portfolio/[slug]`
       (`generateStaticParams`), `/testimonials`, `/about`, `/services`,
       `/contact`, `/legal`, custom `not-found`
-- [ ] `public/CNAME` + `public/.nojekyll`
-- [ ] `app/sitemap.ts`, `app/robots.ts`, per-page metadata
-- [ ] Verify `next build` emits `out/` with every route prerendered
+- [x] `public/CNAME` + `public/.nojekyll`
+- [x] `app/sitemap.ts`, `app/robots.ts`, per-page metadata
+- [x] Verify `next build` emits `out/` with every route prerendered — 14/14,
+      plus `trailingSlash: true` so GitHub Pages serves clean extensionless
+      URLs (`/about/` → `about/index.html`)
 
 **Acceptance:** static export succeeds; all routes present in `out/`.
 
@@ -58,7 +60,8 @@ green.
 - [ ] Owner: DNS records for `consultechltd.co.uk` (instructions provided in
       task PR)
 - [ ] Verify live deploy: custom domain, HTTPS, `404.html`, extensionless URL
-      behaviour (fallback: `trailingSlash: true`)
+      behaviour — resolved pre-deploy: `trailingSlash: true` emits
+      `about/index.html`, which GitHub Pages serves at `/about/`
 
 **Acceptance:** site live on the custom domain; `github.io` preview still works.
 
