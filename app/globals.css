@@ -1,29 +1,55 @@
 @import "tailwindcss";
 
+/*
+ * Brand tokens.
+ *
+ * The values below are fallbacks only. The root layout (app/layout.tsx)
+ * emits the real palette from content/brand.json as CSS custom properties,
+ * so the owner can retheme the site by editing that file alone.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted-foreground: #6b7280;
+  --brand-primary: #050d3e;
+  --brand-accent: #af904d;
+  --brand-background: #ffffff;
+  --brand-surface: #f2f4fa;
+  --brand-text: #0b1130;
+  --brand-text-muted: #5a6178;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted-foreground: var(--muted-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--brand-background);
+  --color-surface: var(--brand-surface);
+  --color-primary: var(--brand-primary);
+  --color-accent: var(--brand-accent);
+  --color-foreground: var(--brand-text);
+  --color-muted-foreground: var(--brand-text-muted);
+
+  /* Font variables are set by next/font in app/layout.tsx. */
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-glacial), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --muted-foreground: #9ca3af;
+@layer base {
+  body {
+    font-family: var(--font-sans);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Display face for top-level headings; h3 and below stay on the body
+     face, which reads better at small sizes. */
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+  }
+
+  /* Visible focus everywhere. Navy on light surfaces; the footer
+     overrides to gold, which keeps 3:1+ contrast on the navy ground. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .bg-primary :focus-visible,
+  .bg-primary:focus-visible {
+    outline-color: var(--color-accent);
+  }
 }

@@ -1,21 +1,41 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { CSSProperties } from "react";
+import { Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { loadSite } from "@/lib/content";
+import { loadBrand, loadSite } from "@/lib/content";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Body face: Montserrat (OFL, self-hosted at build time by next/font).
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Heading face: Glacial Indifference (OFL). Files vendored from
+// @fontsource/glacial-indifference; license in app/fonts/glacial-indifference/.
+const glacialIndifference = localFont({
+  src: [
+    {
+      path: "./fonts/glacial-indifference/glacial-indifference-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/glacial-indifference/glacial-indifference-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-glacial",
+  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 const site = loadSite();
+const brand = loadBrand();
 
 export const metadata: Metadata = {
   title: {
@@ -28,14 +48,36 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Palette comes from content/brand.json (owner-editable) and is consumed
+  // by the Tailwind theme in globals.css.
+  const brandVariables = {
+    "--brand-primary": brand.colors.primary,
+    "--brand-accent": brand.colors.accent,
+    "--brand-background": brand.colors.background,
+    "--brand-surface": brand.colors.surface,
+    "--brand-text": brand.colors.text,
+    "--brand-text-muted": brand.colors.textMuted,
+  } as CSSProperties;
+
   return (
     <html
       lang="en-GB"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${glacialIndifference.variable} h-full antialiased`}
+      style={brandVariables}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-10">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14"
+        >
           {children}
         </main>
         <SiteFooter />

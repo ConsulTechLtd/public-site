@@ -11,18 +11,37 @@ export default function TestimonialsPage() {
   const testimonials = loadTestimonials();
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight">Testimonials</h1>
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+        Testimonials
+      </h1>
+      <p className="mt-3 max-w-prose text-muted-foreground">
+        Recommendations from clients and managers I&apos;ve worked with,
+        published with their permission.
+      </p>
+      <ul
+        className={`mt-8 grid gap-5 ${
+          testimonials.length > 1 ? "sm:grid-cols-2" : ""
+        }`}
+      >
         {testimonials.map((testimonial) => (
-          <li key={testimonial.slug} className="rounded-lg border p-5">
-            <blockquote className="text-sm [&_p]:mt-2">
+          <li
+            key={testimonial.slug}
+            className="rounded-lg bg-surface p-6 sm:p-7"
+          >
+            <span
+              aria-hidden="true"
+              className="font-heading text-5xl leading-none text-accent"
+            >
+              {"\u201C"}
+            </span>
+            <blockquote className="mt-2 text-sm leading-7 [&_p]:mt-3">
               <div
                 dangerouslySetInnerHTML={{
                   __html: renderMarkdown(testimonial.body),
                 }}
               />
             </blockquote>
-            <footer className="mt-4 text-sm text-muted-foreground">
+            <footer className="mt-5 text-sm text-muted-foreground">
               <p className="font-medium text-foreground">
                 {testimonial.author}
               </p>
@@ -33,7 +52,9 @@ export default function TestimonialsPage() {
                     {" · "}
                     <a
                       href={testimonial.companyUrl}
-                      className="underline underline-offset-4"
+                      className="underline underline-offset-4 hover:text-primary"
+                      rel="noopener noreferrer"
+                      target="_blank"
                     >
                       {testimonial.company}
                     </a>

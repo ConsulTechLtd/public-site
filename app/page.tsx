@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { Prose } from "@/components/prose";
+import { formatPeriod } from "@/lib/format";
 import {
   getFeatured,
   loadPortfolio,
   loadProfile,
   loadServices,
   loadTestimonials,
+  renderMarkdown,
 } from "@/lib/content";
 
 export default function HomePage() {
@@ -14,26 +17,27 @@ export default function HomePage() {
   const quotes = getFeatured(loadTestimonials()).slice(0, 2);
 
   return (
-    <div className="flex flex-col gap-14">
-      <section aria-labelledby="intro">
+    <div className="flex flex-col gap-16">
+      <section aria-labelledby="intro" className="pt-4 sm:pt-8">
+        <div aria-hidden="true" className="h-1 w-14 rounded-full bg-accent" />
         <h1
           id="intro"
-          className="text-3xl sm:text-4xl font-semibold tracking-tight"
+          className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-primary text-balance"
         >
           {profile.name}
         </h1>
-        <p className="mt-2 text-lg text-muted-foreground">{profile.role}</p>
-        <p className="mt-4 max-w-prose">{profile.tagline}</p>
-        <div className="mt-6 flex gap-3">
+        <p className="mt-3 text-lg text-muted-foreground">{profile.role}</p>
+        <p className="mt-4 max-w-prose text-lg leading-8">{profile.tagline}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/contact"
-            className="rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium"
+            className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
           >
             Get in touch
           </Link>
           <Link
             href="/portfolio"
-            className="rounded-md border px-4 py-2 text-sm font-medium"
+            className="rounded-md border px-5 py-2.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
           >
             See the work
           </Link>
@@ -41,61 +45,105 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="services">
-        <h2 id="services" className="text-xl font-semibold tracking-tight">
+        <h2
+          id="services"
+          className="text-2xl font-bold tracking-tight text-primary"
+        >
           What I do
         </h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+        <ul className="mt-5 grid gap-4 sm:grid-cols-3">
           {services.map((service) => (
-            <li key={service.slug} className="rounded-lg border p-4">
-              <h3 className="font-medium">{service.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
+            <li key={service.slug} className="rounded-lg bg-surface p-5">
+              <h3 className="font-semibold">{service.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 {service.summary}
               </p>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm">
-          <Link href="/services" className="underline underline-offset-4">
+        <p className="mt-4 text-sm">
+          <Link
+            href="/services"
+            className="underline underline-offset-4 hover:text-primary"
+          >
             More about how I work →
           </Link>
         </p>
       </section>
 
       <section aria-labelledby="featured">
-        <h2 id="featured" className="text-xl font-semibold tracking-tight">
+        <h2
+          id="featured"
+          className="text-2xl font-bold tracking-tight text-primary"
+        >
           Selected work
         </h2>
-        <ul className="mt-4 grid gap-4">
+        <ul className="mt-5 grid gap-4">
           {featured.map((project) => (
             <li key={project.slug}>
               <Link
                 href={`/portfolio/${project.slug}`}
-                className="block rounded-lg border p-4 hover:border-foreground transition-colors"
+                className="group block rounded-lg border p-5 transition-colors hover:border-primary"
               >
-                <h3 className="font-medium">{project.title}</h3>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-lg font-bold tracking-tight text-primary group-hover:underline underline-offset-4">
+                    {project.title}
+                  </h3>
+                  <span className="text-sm text-muted-foreground">
+                    {formatPeriod(project.start, project.end)}
+                  </span>
+                </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {project.summary}
+                  {project.client}
                 </p>
+                <p className="mt-2 text-sm leading-6">{project.summary}</p>
               </Link>
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-sm">
+          <Link
+            href="/portfolio"
+            className="underline underline-offset-4 hover:text-primary"
+          >
+            All case studies →
+          </Link>
+        </p>
       </section>
 
       {quotes.length > 0 && (
         <section aria-labelledby="quotes">
-          <h2 id="quotes" className="text-xl font-semibold tracking-tight">
+          <h2
+            id="quotes"
+            className="text-2xl font-bold tracking-tight text-primary"
+          >
             What clients say
           </h2>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+          <ul
+            className={`mt-5 grid gap-4 ${
+              quotes.length > 1 ? "sm:grid-cols-2" : ""
+            }`}
+          >
             {quotes.map((testimonial) => (
-              <li key={testimonial.slug} className="rounded-lg border p-4">
-                <blockquote className="text-sm">
-                  “{testimonial.body.trim()}”
-                </blockquote>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {testimonial.author}, {testimonial.role},{" "}
-                  {testimonial.company}
+              <li
+                key={testimonial.slug}
+                className="rounded-lg bg-surface p-5 sm:p-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-heading text-4xl leading-none text-accent"
+                >
+                  {"\u201C"}
+                </span>
+                <Prose
+                  className="[&_p:first-of-type]:mt-1"
+                  html={renderMarkdown(testimonial.body)}
+                />
+                <p className="mt-4 text-sm text-muted-foreground">
+                  <span className="font-medium text-foreground">
+                    {testimonial.author}
+                  </span>
+                  , {testimonial.role}, {testimonial.company}
                 </p>
               </li>
             ))}

@@ -18,7 +18,9 @@ export default function LegalPage() {
   ];
   return (
     <div className="max-w-prose">
-      <h1 className="text-3xl font-semibold tracking-tight">Legal</h1>
+      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+        Legal
+      </h1>
       <dl className="mt-8 divide-y rounded-lg border">
         {rows.map(([label, value]) => (
           <div
@@ -34,7 +36,7 @@ export default function LegalPage() {
         Questions about this information? Email{" "}
         <a
           href={`mailto:${site.contact.email}`}
-          className="underline underline-offset-4"
+          className="underline underline-offset-4 hover:text-primary"
         >
           {site.contact.email}
         </a>

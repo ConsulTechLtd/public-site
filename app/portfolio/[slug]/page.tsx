@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Prose } from "@/components/prose";
 import { formatPeriod } from "@/lib/format";
 import { loadPortfolio, renderMarkdown } from "@/lib/content";
 
@@ -30,21 +31,26 @@ export default async function CaseStudyPage({
     <article>
       <header>
         <p className="text-sm text-muted-foreground">
-          <Link href="/portfolio" className="underline underline-offset-4">
+          <Link
+            href="/portfolio"
+            className="underline underline-offset-4 hover:text-primary"
+          >
             ← Portfolio
           </Link>
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+        <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-primary text-balance">
           {project.title}
         </h1>
-        <dl className="mt-4 grid gap-1 text-sm text-muted-foreground sm:grid-cols-2">
+        <dl className="mt-5 grid gap-1 text-sm text-muted-foreground sm:grid-cols-2">
           <div className="flex gap-1">
             <dt className="font-medium text-foreground">Client:</dt>
             <dd>
               {project.clientUrl ? (
                 <a
                   href={project.clientUrl}
-                  className="underline underline-offset-4"
+                  className="underline underline-offset-4 hover:text-primary"
+                  rel="noopener noreferrer"
+                  target="_blank"
                 >
                   {project.client}
                 </a>
@@ -70,21 +76,17 @@ export default async function CaseStudyPage({
         )}
       </header>
 
-      <div
-        className="mt-8 max-w-prose [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-medium [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1"
-        // Trusted, author-controlled Markdown rendered at build time (ADR 0002).
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(project.body) }}
-      />
+      <Prose className="mt-6" html={renderMarkdown(project.body)} />
 
       {project.links && project.links.length > 0 && (
-        <footer className="mt-8">
+        <footer className="mt-10">
           <h2 className="text-sm font-medium">Links</h2>
           <ul className="mt-2 flex flex-col gap-1 text-sm">
             {project.links.map((link) => (
               <li key={link.url}>
                 <a
                   href={link.url}
-                  className="underline underline-offset-4"
+                  className="underline underline-offset-4 hover:text-primary"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

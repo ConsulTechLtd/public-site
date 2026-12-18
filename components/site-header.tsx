@@ -1,37 +1,30 @@
 import Link from "next/link";
 import { loadSite } from "@/lib/content";
+import { NavMenu, type NavLink } from "./nav-menu";
 
-const NAV_LINKS = [
+const NAV_LINKS: readonly NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-] as const;
+];
 
 export function SiteHeader() {
   const site = loadSite();
   return (
-    <header className="border-b">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-        <Link href="/" className="font-semibold tracking-tight">
-          {site.company.name}
+    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-3">
+        <Link href="/" className="flex items-center gap-2.5 rounded-sm">
+          {/* Static SVG mark; next/image adds nothing for vector logos. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo.svg" alt="" className="h-8 w-auto" />
+          <span className="font-heading text-lg font-bold tracking-tight text-primary">
+            {site.company.name}
+          </span>
         </Link>
-        <nav aria-label="Main">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {NAV_LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className="hover:underline underline-offset-4"
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <NavMenu links={NAV_LINKS} />
       </div>
     </header>
   );

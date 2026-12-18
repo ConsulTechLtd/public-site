@@ -65,13 +65,23 @@ green.
 
 **Acceptance:** site live on the custom domain; `github.io` preview still works.
 
-## Task 5 — UI & brand _(blocked on brand assets)_
+## Task 5 — UI & brand ✅ (2026-12-18)
 
-- [ ] Brand tokens (colours, fonts) → Tailwind theme; integrate logo
-- [ ] Component polish: project cards, quote wall, nav incl. mobile
-- [ ] Prose/typography styling for rendered markdown
-- [ ] Responsive + accessibility pass: semantic HTML, contrast, focus states,
-      skip link
+- [x] Brand tokens (colours, fonts) → Tailwind theme; palette emitted from
+      `content/brand.json` as CSS variables (owner-editable, no hardcoding)
+- [x] Fonts self-hosted: Glacial Indifference (headings, OFL, vendored in
+      `app/fonts/`) + Montserrat (body, `next/font/google`)
+- [x] Logo integrated: header wordmark, navy footer, SVG favicon
+      (`app/icon.svg`, traced mark; default favicon.ico removed)
+- [x] Component polish: hero with gold accent rule, surface cards, quote
+      wall with gold quote marks, navy footer, sticky header with mobile
+      menu + `aria-current` active state
+- [x] Shared `Prose` component for rendered Markdown typography
+- [x] Responsive + accessibility pass: skip link, focus-visible rings
+      (navy on light, gold on navy), semantic landmarks, contrast-checked
+      palette (gold is decorative only, never small text on white)
+- [x] Lighthouse: accessibility 100, best practices 100, SEO 100 on home
+      and a case-study page, zero failures
 
 **Acceptance:** brand applied; Lighthouse accessibility/best-practices clean.
 

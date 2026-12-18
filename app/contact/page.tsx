@@ -11,7 +11,9 @@ export default function ContactPage() {
   const extra = site.socials.extra ?? [];
   return (
     <div className="max-w-prose">
-      <h1 className="text-3xl font-semibold tracking-tight">Contact</h1>
+      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+        Contact
+      </h1>
       <p className="mt-4">
         Available for contract roles and short engagements in software
         development, technical leadership and technical management. Outside IR35
@@ -22,7 +24,7 @@ export default function ContactPage() {
         <li>
           <a
             href={`mailto:${site.contact.email}`}
-            className="inline-block rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium"
+            className="inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
           >
             {site.contact.email}
           </a>
@@ -30,7 +32,7 @@ export default function ContactPage() {
         <li>
           <a
             href={site.socials.linkedin}
-            className="underline underline-offset-4"
+            className="underline underline-offset-4 hover:text-primary"
             rel="me"
           >
             LinkedIn profile
@@ -39,7 +41,7 @@ export default function ContactPage() {
         <li>
           <a
             href={site.socials.github}
-            className="underline underline-offset-4"
+            className="underline underline-offset-4 hover:text-primary"
             rel="me"
           >
             GitHub
@@ -49,7 +51,7 @@ export default function ContactPage() {
           <li key={link.url}>
             <a
               href={link.url}
-              className="underline underline-offset-4"
+              className="underline underline-offset-4 hover:text-primary"
               rel="me"
             >
               {link.label}

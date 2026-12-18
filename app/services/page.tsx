@@ -12,17 +12,19 @@ export default function ServicesPage() {
   const services = loadServices();
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight">Services</h1>
+      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+        Services
+      </h1>
       <p className="mt-4 max-w-prose">
         I take on contract engagements in software development, technical
         leadership and technical management. Outside IR35 is my preference;
         I&apos;m also open to Inside IR35 contracts where the terms are right.
       </p>
-      <ul className="mt-8 flex flex-col gap-6">
+      <ul className="mt-8 grid gap-4">
         {services.map((service) => (
-          <li key={service.slug} className="rounded-lg border p-6">
-            <h2 className="text-lg font-medium">{service.title}</h2>
-            <p className="mt-2 max-w-prose text-muted-foreground">
+          <li key={service.slug} className="rounded-lg bg-surface p-6">
+            <h2 className="text-lg font-semibold">{service.title}</h2>
+            <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
               {service.summary}
             </p>
           </li>
