@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   // extensionless URLs from directories, so this keeps links clean (ADR 0001).
   trailingSlash: true,
   experimental: {
-    agentFeedback: true,
+    agentFeedback: false,
   },
   turbopack: {
     rules: {
