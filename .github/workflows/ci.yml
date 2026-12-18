@@ -15,12 +15,16 @@ jobs:
     name: Typecheck, lint, format, test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Next generates the global route types (PageProps/LayoutProps) that
+      # tsconfig.json includes from .next/types. Generate them before the
+      # typecheck so a clean checkout typechecks like a warm local one.
+      - run: npx next typegen
       # Aggregate gate: tsc --noEmit + eslint + prettier --check + vitest.
       # The vitest suite also validates every file in content/ against the
       # Zod schemas, so bad content fails here.
