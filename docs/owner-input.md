@@ -164,6 +164,10 @@ chat and I'll transcribe from it — the file itself never enters the repo.
 - [x] Logo → `public/brand/logo.svg` (traced from owner JPEG)
 - [x] Brand colours (hex) → `content/brand.json`
 - [x] Font preference → `content/brand.json` (Glacial Indifference / Montserrat)
+- [ ] VAT registration: supply the number when the company VAT-registers ->
+      `content/site.json` (`vatNumber`). Until then `/legal` renders
+      "Not VAT registered", which is the correct public statement (owner
+      2026-12-18: registration pending, accountant ready)
 - [ ] Headshot (optional) → `public/brand/headshot.jpg` (new shoot pending)
 - [ ] Review services copy → `content/services.json`
 - [x] Real case studies (8 drafted from CV/LinkedIn; metrics gaps marked) →
@@ -175,11 +179,11 @@ chat and I'll transcribe from it — the file itself never enters the repo.
 
 ### Needed at deploy time (Task 4)
 
-- [ ] GitHub repo **Settings → Pages → Source → GitHub Actions** (one click,
-      repo admin required)
-- [ ] DNS access for `consultechltd.co.uk` — exact records provided with the
-      deploy task
-- [ ] Confirm the repo is public (it doubles as an engineering showcase)
+- [x] GitHub repo **Settings → Pages → Source → GitHub Actions** (done
+      2026-12-18)
+- [x] DNS access for `consultechltd.co.uk` — records applied and verified
+      2026-12-18 (4 GitHub A records, www CNAME, org TXT challenge)
+- [x] Confirm the repo is public (it doubles as an engineering showcase)
 
 ### Explicitly deferred / optional
 

@@ -59,9 +59,11 @@ green.
 - [ ] Owner: repo Settings → Pages → Source → **GitHub Actions**
 - [ ] Owner: DNS records for `consultechltd.co.uk` (exact Namecheap records
       supplied in chat 2026-12-18; zone still serving parking records)
-- [ ] Verify live deploy: custom domain, HTTPS, `404.html`, extensionless URL
-      behaviour — resolved pre-deploy: `trailingSlash: true` emits
-      `about/index.html`, which GitHub Pages serves at `/about/`
+- [~] Verify live deploy: DNS clean (4 GitHub A records, redirect record
+  removed), org domain verified, apex 200 + www 301→apex over HTTP, all
+  routes + custom 404 + sitemap.xml + robots.txt verified 2026-12-18.
+  Pending: HTTPS certificate issuance and the Enforce HTTPS toggle
+  (GitHub-side provisioning; DNS is clean so it should issue).
 
 **Acceptance:** site live on the custom domain; `github.io` preview still works.
 

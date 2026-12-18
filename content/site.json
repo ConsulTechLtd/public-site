@@ -1,5 +1,5 @@
 {
-  "_comment": "Company facts, real values as of 2026-12-17. Validated at build time.",
+  "_comment": "Company facts, real values as of 2026-12-17. Validated at build time. vatNumber stays null (the legal page then shows 'Not VAT registered') until the company VAT-registers; owner to supply the number then.",
   "company": {
     "name": "Consul Tech Ltd",
     "registrationNumber": "17493820",
@@ -13,7 +13,7 @@
   },
   "socials": {
     "linkedin": "https://www.linkedin.com/in/armin-pudic/",
-    "github": "https://github.com/ConsulTechLtd",
+    "github": "https://github.com/Darth-Arminius",
     "extra": []
   }
 }
