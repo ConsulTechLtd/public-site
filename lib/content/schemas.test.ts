@@ -232,6 +232,29 @@ describe("profileFrontmatterSchema", () => {
     expect(result.success).toBe(true);
   });
 
+  it("accepts an optional certifications list", () => {
+    const result = profileFrontmatterSchema.safeParse({
+      ...validProfile,
+      certifications: [
+        {
+          name: "Professional Scrum Master I",
+          issuer: "Scrum.org",
+          year: 2018,
+        },
+      ],
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects a certification missing its issuer", () => {
+    const result = profileFrontmatterSchema.safeParse({
+      ...validProfile,
+      certifications: [{ name: "PSM I", year: 2018 }],
+    });
+    expect(result.success).toBe(false);
+    expect(issuePaths(result)).toContain("certifications.0.issuer");
+  });
+
   it("rejects a missing tagline", () => {
     const result = profileFrontmatterSchema.safeParse({
       ...validProfile,

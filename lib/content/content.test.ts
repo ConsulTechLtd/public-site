@@ -59,7 +59,9 @@ describe("committed content", () => {
 
   it("loads every testimonial, most recent first", () => {
     const testimonials = loadTestimonials();
-    expect(testimonials.length).toBeGreaterThanOrEqual(2);
+    // One real testimonial so far (owner is consolidating more). Raise this
+    // back to 2+ as real quotes land.
+    expect(testimonials.length).toBeGreaterThanOrEqual(1);
 
     const dates = testimonials.map((testimonial) => testimonial.date);
     for (let i = 1; i < dates.length; i += 1) {

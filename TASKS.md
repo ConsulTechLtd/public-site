@@ -75,10 +75,21 @@ green.
 
 **Acceptance:** brand applied; Lighthouse accessibility/best-practices clean.
 
-## Task 6 — Content population & SEO polish _(blocked on owner inputs)_
+## Task 6 — Content population & SEO polish
 
-- [ ] Real CV → `/about` + `public/cv.pdf` download
-- [ ] Real testimonials and case studies replace placeholders
+- [x] Real CV → drafted `/about` bio + all case studies from CV/LinkedIn
+      (CV itself stays out of the repo; offered by email on request)
+- [x] Real case studies: 8 drafted (ii ×2, Missguided, British Gas, Money
+      Wellness, Chemist4U, CredAbility, Gousto); placeholders deleted.
+      Metrics gaps marked `OWNER:` in-file for owner fill-in.
+- [x] Real testimonial: Jonty Gibson (LinkedIn recommendation, owner
+      approved); more pending from owner
+- [x] IR35 positioning added (contact + services): Outside IR35 preferred,
+      open to Inside where terms are right
+- [x] Certifications surfaced subtly on `/about` (PSM I, Microsoft
+      Management Excellence)
+- [ ] Owner: review case-study drafts; add metrics where marked
+- [ ] Owner: more testimonials as collected
 - [ ] OpenGraph image + final metadata sweep
 - [ ] Lighthouse performance pass
 
@@ -87,8 +98,9 @@ green.
 ## Awaiting owner input (not blocking Tasks 1–4)
 
 Full format spec, examples and hand-over options:
-[`docs/owner-input.md`](docs/owner-input.md). All template files are
-committed with schema-valid placeholder values.
+[`docs/owner-input.md`](docs/owner-input.md). Placeholder files have been
+replaced with real content (2026-12-17); remaining gaps are marked in-file
+with `OWNER:` comments.
 
 - [x] CV received (kept out of the repo — offered by email on request) +
       LinkedIn URL confirmed

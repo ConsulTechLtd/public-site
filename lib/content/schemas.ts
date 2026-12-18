@@ -96,6 +96,13 @@ export type Brand = z.infer<typeof brandSchema>;
 // content/profile.md — personal details (frontmatter) + bio (Markdown body)
 // ---------------------------------------------------------------------------
 
+export const certificationSchema = z.object({
+  name: z.string().min(1),
+  issuer: z.string().min(1),
+  /** Year awarded, e.g. 2018. */
+  year: z.number().int().min(1950).max(2100),
+});
+
 export const profileFrontmatterSchema = z.object({
   name: z.string().min(1),
   role: z.string().min(1),
@@ -103,6 +110,8 @@ export const profileFrontmatterSchema = z.object({
   tagline: z.string().min(1),
   /** Path to a headshot image in /public, e.g. "/brand/headshot.jpg". */
   headshot: z.string().min(1).nullish(),
+  /** Optional; rendered muted on /about. Owner guidance: keep this list short. */
+  certifications: z.array(certificationSchema).optional(),
 });
 
 export type ProfileFrontmatter = z.infer<typeof profileFrontmatterSchema>;

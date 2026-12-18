@@ -35,18 +35,9 @@ spins up a throwaway, production-like environment per feature branch.
   pipelines rather than replace them, so adoption did not disrupt the
   streams.
 
-Alongside Branch Preview I led the technical delivery of flagship products
-across the streams, including the rollout of the ii360 day-trading web
-application and the architectural launch of the Managed ISA and Managed SIPP
-investment pipelines.
-
 ## Outcome
 
 - Environmental testing bottlenecks were eradicated: regression checks no
   longer queued behind shared-environment contention.
 - QA regression cycles were slashed and delivery velocity accelerated
   across the four streams.
-- The approach was recognised beyond delivery: I subsequently secured
-  executive board approval to institutionalise a standing 10% R&D sprint
-  allocation, which produced a measurable reduction in foundational legacy
-  technical debt.

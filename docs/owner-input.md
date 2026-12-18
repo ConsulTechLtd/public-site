@@ -20,10 +20,9 @@ documented here. Principles:
 - **Everything is validated.** Each file is schema-checked at build time and in
   CI (`npm run check`), so a malformed value fails loudly, naming the file and
   the field — never renders as a subtly wrong page.
-- **Placeholders stay valid.** Until real content arrives, placeholders are
-  realistic enough to pass validation so the build stays green. Placeholder
-  text is marked with the words "Placeholder", "Example" or "TODO" so it is
-  easy to find and replace later.
+- **Placeholders are gone.** All placeholder files were replaced with real
+  content on 2026-12-17. Where a draft still needs owner input (e.g. metrics),
+  the gap is marked with an `OWNER:` comment or TODO so it is easy to find.
 - **Nothing here blocks Tasks 1–4** (test infrastructure, content layer,
   pages, CI/deploy). Only the branding and content-population tasks need it.
 
@@ -35,12 +34,11 @@ content/
   brand.json         brand colours + font tokens              -> you fill in
   profile.md         your name/role/tagline + biography       -> you (or I draft from your CV)
   services.json      service descriptions                     -> drafted, you review
-  portfolio/         one .md per case study                   -> examples exist; you replace
-  testimonials/      one .md per testimonial                  -> examples exist; you replace
+  portfolio/         one .md per case study                   -> 8 real; add more anytime
+  testimonials/      one .md per testimonial                  -> 1 real; more coming
 public/
-  cv.pdf             your CV, for download                    -> you drop in
   brand/
-    logo.svg         primary logo (SVG strongly preferred)    -> you drop in
+    logo.svg         primary logo (traced from owner JPEG)    -> done
     logo-dark.svg    optional variant for dark backgrounds
     headshot.jpg     optional professional headshot
 docs/
@@ -88,13 +86,14 @@ Brand tokens, consumed by the Tailwind theme in Task 5.
 Frontmatter holds your identity; the Markdown body is your biography, rendered
 on `/about`.
 
-| Frontmatter field | Notes                                                       |
-| ----------------- | ----------------------------------------------------------- |
-| `name`            | How you want to be displayed                                |
-| `role`            | e.g. `"Senior Software Engineer & Technical Leader"`        |
-| `location`        | e.g. `"Manchester, UK"`                                     |
-| `tagline`         | One sentence: what you do, and for whom                     |
-| `headshot`        | Optional path, e.g. `"/brand/headshot.jpg"`; `null` for now |
+| Frontmatter field | Notes                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| `name`            | How you want to be displayed                                                          |
+| `role`            | e.g. `"Senior Software Engineer & Technical Leader"`                                  |
+| `location`        | e.g. `"Manchester, UK"`                                                               |
+| `tagline`         | One sentence: what you do, and for whom                                               |
+| `headshot`        | Optional path, e.g. `"/brand/headshot.jpg"`; `null` for now                           |
+| `certifications`  | Optional list of `{ name, issuer, year }`; rendered muted on `/about`. Keep it short. |
 
 Send me the CV and I will draft the body from it; you approve and edit.
 
@@ -122,8 +121,8 @@ Frontmatter:
 
 Body: Markdown. Suggested structure — `## Context`, `## Approach`,
 `## Outcome` — with outcomes quantified wherever possible (latency, cost,
-delivery time, revenue). Example files already exist in the folder; copy one
-as a starting template.
+delivery time, revenue). Copy an existing case study as a starting template;
+where metrics are missing, an `OWNER:` comment marks the spot.
 
 ### `content/testimonials/<slug>.md`
 
@@ -153,21 +152,23 @@ chat and I'll transcribe from it — the file itself never enters the repo.
 
 ### Needed before launch (Tasks 5–6)
 
-- [ ] CV: **not published** — kept out of the repo; `/about` offers it by
+- [x] CV: **not published** — kept out of the repo; `/about` offers it by
       email on request (decided 2026-12-17)
-- [ ] LinkedIn URL → `content/site.json`
-- [ ] GitHub URL (personal or org?) → `content/site.json`
-- [ ] Company registration number → `content/site.json`
-- [ ] Registered office address → `content/site.json`
-- [ ] Confirm legal company name wording → `content/site.json`
-- [ ] Contact email address (and that it receives mail) → `content/site.json`
-- [ ] Logo → `public/brand/logo.svg`
-- [ ] Brand colours (hex) → `content/brand.json`
-- [ ] Font preference, if any → `content/brand.json`
-- [ ] Headshot (optional) → `public/brand/headshot.jpg`
+- [x] LinkedIn URL → `content/site.json`
+- [x] GitHub URL (org: `github.com/ConsulTechLtd`) → `content/site.json`
+- [x] Company registration number → `content/site.json`
+- [x] Registered office address → `content/site.json`
+- [x] Confirm legal company name wording → `content/site.json`
+- [x] Contact email address → `content/site.json` (`contact@consultechltd.co.uk`;
+      confirm the group receives mail before launch)
+- [x] Logo → `public/brand/logo.svg` (traced from owner JPEG)
+- [x] Brand colours (hex) → `content/brand.json`
+- [x] Font preference → `content/brand.json` (Glacial Indifference / Montserrat)
+- [ ] Headshot (optional) → `public/brand/headshot.jpg` (new shoot pending)
 - [ ] Review services copy → `content/services.json`
-- [ ] 2–4 real case studies (with NDA notes per client) → `content/portfolio/`
-- [ ] Testimonials, as collected → `content/testimonials/`
+- [x] Real case studies (8 drafted from CV/LinkedIn; metrics gaps marked) →
+      `content/portfolio/`
+- [x] Testimonials so far → `content/testimonials/` (owner consolidating more)
 - [ ] Analytics decision: none (recommended default) or privacy-friendly
       (e.g. GoatCounter/Plausible) — tell me and it goes in Task 6
 - [ ] Brand guidelines PDF, if one exists → `docs/brand-guidelines.pdf`

@@ -4,6 +4,14 @@ role: "Director & Principal Technical Consultant"
 location: "Manchester, UK"
 tagline: "Solving complex engineering challenges by delivering high-impact web, mobile & enterprise systems."
 headshot: null
+# Shown as a muted list on /about. Keep this list short (owner guidance).
+certifications:
+  - name: "Professional Scrum Master I (PSM I)"
+    issuer: "Scrum.org"
+    year: 2018
+  - name: "Microsoft Management Excellence"
+    issuer: "Microsoft"
+    year: 2022
 ---
 
 I'm a principal engineer and delivery consultant with ten years' experience

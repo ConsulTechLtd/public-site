@@ -13,6 +13,11 @@ export default function ServicesPage() {
   return (
     <div>
       <h1 className="text-3xl font-semibold tracking-tight">Services</h1>
+      <p className="mt-4 max-w-prose">
+        I take on contract engagements in software development, technical
+        leadership and technical management. Outside IR35 is my preference;
+        I&apos;m also open to Inside IR35 contracts where the terms are right.
+      </p>
       <ul className="mt-8 flex flex-col gap-6">
         {services.map((service) => (
           <li key={service.slug} className="rounded-lg border p-6">

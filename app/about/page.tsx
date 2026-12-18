@@ -21,6 +21,22 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.body) }}
       />
 
+      {profile.certifications && profile.certifications.length > 0 && (
+        <section className="mt-10 max-w-prose">
+          <h2 className="text-sm font-medium text-muted-foreground">
+            Certifications
+          </h2>
+          <ul className="mt-2 flex flex-col gap-1 text-sm text-muted-foreground">
+            {profile.certifications.map((certification) => (
+              <li key={`${certification.name}-${certification.year}`}>
+                {certification.name}, {certification.issuer},{" "}
+                {certification.year}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <div className="mt-10 rounded-lg border p-5">
         <h2 className="font-medium">Curriculum Vitae</h2>
         <p className="mt-1 max-w-prose text-sm text-muted-foreground">

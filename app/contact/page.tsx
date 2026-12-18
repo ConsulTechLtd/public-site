@@ -14,8 +14,9 @@ export default function ContactPage() {
       <h1 className="text-3xl font-semibold tracking-tight">Contact</h1>
       <p className="mt-4">
         Available for contract roles and short engagements in software
-        development, technical leadership and technical management. The fastest
-        way to reach me:
+        development, technical leadership and technical management. Outside IR35
+        is my preference; I&apos;m also open to Inside IR35 contracts where the
+        terms are right. The fastest way to reach me:
       </p>
       <ul className="mt-6 flex flex-col gap-3">
         <li>
