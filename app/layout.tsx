@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { loadBrand, loadSite } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Body face: Montserrat (OFL, self-hosted at build time by next/font).
@@ -37,14 +38,26 @@ const glacialIndifference = localFont({
 const site = loadSite();
 const brand = loadBrand();
 
+const DESCRIPTION =
+  "Independent technical consultancy: software development, technical " +
+  "leadership and technical management, based in Manchester, UK.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${site.company.name}, ${site.location}`,
     template: `%s | ${site.company.name}`,
   },
-  description:
-    "Independent technical consultancy: software development, technical " +
-    "leadership and technical management, based in Manchester, UK.",
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: site.company.name,
+    locale: "en_GB",
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

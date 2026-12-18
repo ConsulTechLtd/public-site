@@ -57,8 +57,8 @@ green.
 - [x] `ci.yml`: typecheck + lint + test + build on push/PR (Node 22)
 - [x] `deploy.yml`: official Pages actions, `main` only, gated on CI green
 - [ ] Owner: repo Settings → Pages → Source → **GitHub Actions**
-- [ ] Owner: DNS records for `consultechltd.co.uk` (instructions provided in
-      task PR)
+- [ ] Owner: DNS records for `consultechltd.co.uk` (exact Namecheap records
+      supplied in chat 2026-12-18; zone still serving parking records)
 - [ ] Verify live deploy: custom domain, HTTPS, `404.html`, extensionless URL
       behaviour — resolved pre-deploy: `trailingSlash: true` emits
       `about/index.html`, which GitHub Pages serves at `/about/`
@@ -100,8 +100,11 @@ green.
       Management Excellence)
 - [ ] Owner: review case-study drafts; add metrics where marked
 - [ ] Owner: more testimonials as collected
-- [ ] OpenGraph image + final metadata sweep
-- [ ] Lighthouse performance pass
+- [x] OpenGraph image + final metadata sweep (brand-generated 1200×630 PNG
+      from `logo.svg` at build time; `metadataBase` + OG/Twitter card
+      metadata; 2026-12-18)
+- [x] Lighthouse performance pass (mobile preset: score 100; FCP 0.8 s,
+      LCP 0.8 s, TBT 20 ms, CLS 0, speed index 0.8 s — 2026-12-18)
 
 **Acceptance:** no placeholder content remains; site is production-ready.
 
