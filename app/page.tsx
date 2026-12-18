@@ -31,7 +31,7 @@ export default function HomePage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/contact"
-            className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+            className="rounded-md bg-contrast px-5 py-2.5 text-sm font-medium text-on-contrast transition-colors hover:bg-contrast/90"
           >
             Get in touch
           </Link>

@@ -24,7 +24,7 @@ export default function ContactPage() {
         <li>
           <a
             href={`mailto:${site.contact.email}`}
-            className="inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+            className="inline-block rounded-md bg-contrast px-4 py-2 text-sm font-medium text-on-contrast transition-colors hover:bg-contrast/90"
           >
             {site.contact.email}
           </a>

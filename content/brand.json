@@ -1,12 +1,24 @@
 {
-  "_comment": "Brand palette 2026-12-17: navy primary + gold accent from the logo. Neutrals tuned to the navy family. Accent used sparingly (UI decision, Task 5).",
+  "_comment": "Brand palette 2026-12-17: navy primary + gold accent from the logo. Neutrals tuned to the navy family. Accent used sparingly (UI decision, Task 5). darkColors (Task 7): same tokens for the dark theme; contrast/onContrast invert the button/footer surfaces, primary becomes the light ink role. Edit either palette freely; the layout emits both.",
   "colors": {
     "primary": "#050D3E",
     "accent": "#AF904D",
     "background": "#FFFFFF",
     "surface": "#F2F4FA",
     "text": "#0B1130",
-    "textMuted": "#5A6178"
+    "textMuted": "#5A6178",
+    "contrast": "#050D3E",
+    "onContrast": "#FFFFFF"
+  },
+  "darkColors": {
+    "primary": "#D8DEF2",
+    "accent": "#AF904D",
+    "background": "#0B1026",
+    "surface": "#151B3D",
+    "text": "#E7EAF6",
+    "textMuted": "#A6ADCC",
+    "contrast": "#E7EAF6",
+    "onContrast": "#050D3E"
   },
   "fonts": {
     "heading": "Glacial Indifference",

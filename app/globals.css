@@ -4,8 +4,11 @@
  * Brand tokens.
  *
  * The values below are fallbacks only. The root layout (app/layout.tsx)
- * emits the real palette from content/brand.json as CSS custom properties,
- * so the owner can retheme the site by editing that file alone.
+ * emits the real palette from content/brand.json as CSS custom properties:
+ * light on `html:root`, dark on `html:root[data-theme="dark"]` plus a
+ * `prefers-color-scheme` fallback for visitors with no saved choice. The
+ * emitted blocks outspecify these (`html:root…` vs `:root…`), so the owner
+ * can retheme the site by editing that file alone.
  */
 :root {
   --brand-primary: #050d3e;
@@ -14,6 +17,23 @@
   --brand-surface: #f2f4fa;
   --brand-text: #0b1130;
   --brand-text-muted: #5a6178;
+  --brand-contrast: #050d3e;
+  --brand-on-contrast: #ffffff;
+  --brand-ring-contrast: #af904d;
+}
+
+/* Dark-theme fallback, mirroring darkColors in content/brand.json. The
+ * emitted dark block in app/layout.tsx wins on specificity. */
+:root[data-theme="dark"] {
+  --brand-primary: #d8def2;
+  --brand-accent: #af904d;
+  --brand-background: #0b1026;
+  --brand-surface: #151b3d;
+  --brand-text: #e7eaf6;
+  --brand-text-muted: #a6adcc;
+  --brand-contrast: #e7eaf6;
+  --brand-on-contrast: #050d3e;
+  --brand-ring-contrast: #050d3e;
 }
 
 @theme inline {
@@ -23,6 +43,9 @@
   --color-accent: var(--brand-accent);
   --color-foreground: var(--brand-text);
   --color-muted-foreground: var(--brand-text-muted);
+  --color-contrast: var(--brand-contrast);
+  --color-on-contrast: var(--brand-on-contrast);
+  --color-ring-contrast: var(--brand-ring-contrast);
 
   /* Font variables are set by next/font in app/layout.tsx. */
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
@@ -41,15 +64,42 @@
     font-family: var(--font-heading);
   }
 
-  /* Visible focus everywhere. Navy on light surfaces; the footer
-     overrides to gold, which keeps 3:1+ contrast on the navy ground. */
+  /* Visible focus everywhere. On normal surfaces the ring is the ink
+     colour (navy in light, light lavender in dark); on inverted
+     (contrast) surfaces the ring token takes over: gold in light mode,
+     navy in dark mode. Both keep 3:1+ against their ground. */
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 
-  .bg-primary :focus-visible,
-  .bg-primary:focus-visible {
-    outline-color: var(--color-accent);
+  .bg-contrast :focus-visible,
+  .bg-contrast:focus-visible {
+    outline-color: var(--color-ring-contrast);
+  }
+
+  /* Theme toggle icon: exactly one visible at a time, driven by the same
+     attribute and media fallback as the palette, so the toggle needs no
+     React state (and therefore cannot mismatch hydration). */
+  .theme-icon-sun {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .theme-icon-sun {
+      display: block;
+    }
+
+    :root:not([data-theme]) .theme-icon-moon {
+      display: none;
+    }
+  }
+
+  :root[data-theme="dark"] .theme-icon-sun {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .theme-icon-moon {
+    display: none;
   }
 }

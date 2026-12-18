@@ -56,14 +56,16 @@ green.
 
 - [x] `ci.yml`: typecheck + lint + test + build on push/PR (Node 22)
 - [x] `deploy.yml`: official Pages actions, `main` only, gated on CI green
-- [ ] Owner: repo Settings → Pages → Source → **GitHub Actions**
-- [ ] Owner: DNS records for `consultechltd.co.uk` (exact Namecheap records
-      supplied in chat 2026-12-18; zone still serving parking records)
-- [~] Verify live deploy: DNS clean (4 GitHub A records, redirect record
-  removed), org domain verified, apex 200 + www 301→apex over HTTP, all
-  routes + custom 404 + sitemap.xml + robots.txt verified 2026-12-18.
-  Pending: HTTPS certificate issuance and the Enforce HTTPS toggle
-  (GitHub-side provisioning; DNS is clean so it should issue).
+- [x] Owner: repo Settings → Pages → Source → **GitHub Actions** (deploy
+      workflow publishes; site live)
+- [x] Owner: DNS records for `consultechltd.co.uk` applied 2026-12-18; zone
+      verified clean (exactly 4 GitHub A records at `@`, `www` CNAME →
+      `consultechltd.github.io`, no leftover redirect/parking records)
+- [x] Live deploy verified 2026-12-18: org domain verification passed;
+      HTTPS certificate issued (Let's Encrypt); apex 200 over TLS; http and
+      www both 301 → `https://consultechltd.co.uk/` (Enforce HTTPS active);
+      all routes + custom 404 + sitemap.xml + robots.txt verified over
+      HTTPS; `github.io` preview still works
 
 **Acceptance:** site live on the custom domain; `github.io` preview still works.
 
@@ -110,6 +112,23 @@ green.
 
 **Acceptance:** no placeholder content remains; site is production-ready.
 
+## Task 7 — Dark mode ✅ (2026-12-18)
+
+- [x] Semantic palette split: `contrast` / `onContrast` tokens so buttons,
+      footer and skip link invert together; `primary` stays the ink role
+- [x] Dark palette owner-editable in `content/brand.json` (`darkColors`),
+      schema-validated like the light one
+- [x] System-preference auto theme (prefers-color-scheme CSS fallback,
+      live) + saved-choice override; bootstrap script sets the attribute
+      before first paint
+- [x] Header toggle (sun/moon), accessible label, localStorage persistence
+- [x] Visual verification: light + dark screenshots of home and a case study
+      (2026-12-18; both themes on-brand, footers invert correctly, toggle
+      persists across tabs)
+
+**Acceptance:** both themes readable and on-brand; toggle persists; system
+preference respected with no saved choice.
+
 ## Awaiting owner input (not blocking Tasks 1–4)
 
 Full format spec, examples and hand-over options:
@@ -127,7 +146,8 @@ with `OWNER:` comments.
 - [x] Company registration number + registered office (for `/legal`)
 - [x] Contact email address: `contact@consultechltd.co.uk` Google group set
       up by owner (2026-12-17); confirm it receives mail before launch
-- [ ] DNS management for `consultechltd.co.uk` (who/where records live)
-- [ ] Confirm repo is public; toggle Pages source to GitHub Actions
+- [x] DNS managed at Namecheap; owner applied the four GitHub records
+      2026-12-18 (zone verified clean, org domain verified, cert issued)
+- [x] Repo is public; Pages source is GitHub Actions (deploy workflow live)
 - [x] NDA constraints: none (owner confirmed 2026-12-17); client and
       employer names may be published

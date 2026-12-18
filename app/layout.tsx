@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site-footer";
@@ -60,28 +59,60 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  // Palette comes from content/brand.json (owner-editable) and is consumed
-  // by the Tailwind theme in globals.css.
-  const brandVariables = {
-    "--brand-primary": brand.colors.primary,
-    "--brand-accent": brand.colors.accent,
-    "--brand-background": brand.colors.background,
-    "--brand-surface": brand.colors.surface,
-    "--brand-text": brand.colors.text,
-    "--brand-text-muted": brand.colors.textMuted,
-  } as CSSProperties;
+// Palette comes from content/brand.json (owner-editable) and is consumed by
+// the Tailwind theme in globals.css. It is emitted as a <style> block rather
+// than an inline style on <html> so the dark-theme rules outspecify the light
+// ones by selector: `html:root…` (0,1,1) beats the bare `:root…` fallbacks in
+// globals.css, and `html:root[data-theme="dark"]` / the prefers-color-scheme
+// block (0,2,1) beat the light one. No !important, no cascade-order roulette.
+function themeVariables(
+  colors: ReturnType<typeof loadBrand>["colors"],
+  ringContrast: string,
+): string {
+  return (
+    `--brand-primary:${colors.primary};` +
+    `--brand-accent:${colors.accent};` +
+    `--brand-background:${colors.background};` +
+    `--brand-surface:${colors.surface};` +
+    `--brand-text:${colors.text};` +
+    `--brand-text-muted:${colors.textMuted};` +
+    `--brand-contrast:${colors.contrast};` +
+    `--brand-on-contrast:${colors.onContrast};` +
+    `--brand-ring-contrast:${ringContrast};`
+  );
+}
 
+const darkVariables = themeVariables(
+  brand.darkColors,
+  brand.darkColors.onContrast,
+);
+
+const THEME_CSS =
+  `html:root{${themeVariables(brand.colors, brand.colors.accent)}}` +
+  `html:root[data-theme="dark"]{${darkVariables}}` +
+  // No saved choice: follow the system preference, live. The attribute is
+  // left unset in that case, which is also what the no-JS path relies on.
+  `@media (prefers-color-scheme: dark){html:root:not([data-theme]){${darkVariables}}}`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-GB"
       className={`${montserrat.variable} ${glacialIndifference.variable} h-full antialiased`}
-      style={brandVariables}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* Applies a saved theme choice before first paint. Mirrors
+            resolveTheme in lib/theme.ts; kept inline so it runs during parse. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var t=localStorage.getItem("ct-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();',
+          }}
+        />
+        <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-contrast focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-contrast"
         >
           Skip to content
         </a>

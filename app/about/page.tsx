@@ -46,7 +46,7 @@ export default function AboutPage() {
         </p>
         <a
           href={`mailto:${site.contact.email}?subject=${encodeURIComponent("CV request")}`}
-          className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+          className="mt-4 inline-block rounded-md bg-contrast px-4 py-2 text-sm font-medium text-on-contrast transition-colors hover:bg-contrast/90"
         >
           Email me for my CV
         </a>

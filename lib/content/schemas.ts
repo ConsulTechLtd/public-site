@@ -70,19 +70,31 @@ export const siteSchema = z.object({
 export type Site = z.infer<typeof siteSchema>;
 
 // ---------------------------------------------------------------------------
-// content/brand.json — brand tokens consumed by the Tailwind theme (Task 5)
+// content/brand.json — brand tokens consumed by the Tailwind theme (Task 5,
+// extended with the dark palette in Task 7)
 // ---------------------------------------------------------------------------
+
+/**
+ * Shared semantic palette, emitted twice by the root layout: once for the
+ * light theme and once for the dark theme. `contrast` is the surface role
+ * (buttons, footer, skip link); `onContrast` is the text drawn on it, so
+ * the pair inverts together in dark mode while `primary` stays the ink role.
+ */
+const paletteSchema = z.object({
+  primary: hexColour,
+  accent: hexColour,
+  background: hexColour,
+  surface: hexColour,
+  text: hexColour,
+  textMuted: hexColour,
+  contrast: hexColour,
+  onContrast: hexColour,
+});
 
 export const brandSchema = z.object({
   _comment: comment,
-  colors: z.object({
-    primary: hexColour,
-    accent: hexColour,
-    background: hexColour,
-    surface: hexColour,
-    text: hexColour,
-    textMuted: hexColour,
-  }),
+  colors: paletteSchema,
+  darkColors: paletteSchema,
   fonts: z.object({
     /** Font family names, or null to use the engineer's choice. */
     heading: z.string().min(1).nullable(),

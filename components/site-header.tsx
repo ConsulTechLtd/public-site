@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { loadSite } from "@/lib/content";
 import { NavMenu, type NavLink } from "./nav-menu";
+import { ThemeToggle } from "./theme-toggle";
 
 const NAV_LINKS: readonly NavLink[] = [
   { href: "/", label: "Home" },
@@ -24,7 +25,10 @@ export function SiteHeader() {
             {site.company.name}
           </span>
         </Link>
-        <NavMenu links={NAV_LINKS} />
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <NavMenu links={NAV_LINKS} />
+        </div>
       </div>
     </header>
   );

@@ -88,12 +88,30 @@ describe("brandSchema", () => {
       surface: "#F1F5F9",
       text: "#0F172A",
       textMuted: "#64748B",
+      contrast: "#0F172A",
+      onContrast: "#FFFFFF",
+    },
+    darkColors: {
+      primary: "#D8DEF2",
+      accent: "#AF904D",
+      background: "#0B1026",
+      surface: "#151B3D",
+      text: "#E7EAF6",
+      textMuted: "#A6ADCC",
+      contrast: "#E7EAF6",
+      onContrast: "#050D3E",
     },
     fonts: { heading: null, body: null },
   };
 
   it("accepts a valid brand file", () => {
     expect(brandSchema.safeParse(validBrand).success).toBe(true);
+  });
+
+  it("requires the dark palette", () => {
+    const rest = { ...validBrand };
+    delete (rest as { darkColors?: unknown }).darkColors;
+    expect(brandSchema.safeParse(rest).success).toBe(false);
   });
 
   it("accepts 3-digit hex colours", () => {

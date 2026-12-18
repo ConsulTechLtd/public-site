@@ -163,6 +163,8 @@ chat and I'll transcribe from it — the file itself never enters the repo.
       confirm the group receives mail before launch)
 - [x] Logo → `public/brand/logo.svg` (traced from owner JPEG)
 - [x] Brand colours (hex) → `content/brand.json`
+- [x] Dark-theme palette → `content/brand.json` (`darkColors`, Task 7); both
+      themes emit from this one file, so tuning is a single edit
 - [x] Font preference → `content/brand.json` (Glacial Indifference / Montserrat)
 - [ ] VAT registration: supply the number when the company VAT-registers ->
       `content/site.json` (`vatNumber`). Until then `/legal` renders
