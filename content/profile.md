@@ -14,31 +14,70 @@ certifications:
     year: 2022
 ---
 
-I'm a principal engineer and delivery consultant with ten years' experience
-across full-stack ecosystems: React, TypeScript, Next.js, React Native,
-Java and C# .NET, with a track record in high-pressure environments ranging
-from Tier 1 fintech to large-scale enterprise legacy migrations.
+Today the team is one determined engineer, and that engineer is me. Before you
+picture a mindless work drone, here is how that happened.
 
-Most recently, as Engineering Manager and Technical Delivery Lead at
-Interactive Investor, I led technical delivery across four agile streams and
-16 engineers: shipping a day-trading platform end to end, architecting a
-micro-deployment framework that eliminated environmental testing bottlenecks,
-and winning board approval to institutionalise a standing 10% R&D allocation.
+## Built, dismantled, rebuilt
 
-Before that, seven years as a fractional engineering manager and principal
-consultant at AND Digital, deployed across fintech, e-commerce, energy and
-healthtech accounts: directing an eleven-person squad building a white-label
-lending engine, leading a greenfield React Native commerce application
-processing over £250k per week, recovering a failing mobile app mid-flight,
-and driving a large-scale EmberJS-to-Next.js migration.
+I loved taking things apart and putting them back together as a kid: toys,
+household devices, anything with screws. Then the family got its first desktop
+computer and I was hooked. I probably learned more about computers at eight
+years old than any eight year old should, and soon enough I was the family
+"tech guy", the person everyone asked to fix things.
 
-What I do best is step into complex, high-stakes situations: audit a failing
-architecture, scale delivery velocity, align systems with product strategy,
-all while mentoring the engineers around the work. I pair hands-on engineering
-execution with the management capability to turn teams around and optimise
-developer experience.
+Programming came later. My school and college did not teach computer science
+or programming, so I taught myself, which turns out to be excellent practice
+for the job I still do now.
 
-Through Consul Tech Ltd I take on contract engagements in software
-development, technical leadership and technical management. Full project
-history, client testimonials and references are available on request; just
-[get in touch](/contact).
+## Computer science, with games
+
+Choosing a degree was easy: computer science, plus games development, because
+I was an avid gamer and wanted to build the games, not just play them. I had a
+head start, but I did not rest on it. I absorbed everything, and my skills
+were recognised enough that I was made a workshop demonstrator: a paying job
+wandering round class workshops helping younger students when they got stuck.
+I graduated with a first class honours degree.
+
+## The first job, and the one-year doubt
+
+My first developer job was, generously, awful. A three person startup in Leeds:
+three good friends who were also students, and me as the outsider nobody knew
+how to help. I learned little, and I started to doubt both the industry and
+myself in it. I quit after a year and gave development one more try before
+throwing in the towel for good.
+
+## AND Digital: the seven years that made me
+
+One more try turned into AND Digital, and the rest is history. AND gave me the
+support, the network, the clients and the projects you need to grow. I flew up
+the ranks and before I knew it I was a principal engineer, the big lead on
+client work, sometimes solo.
+
+## Learning to lead
+
+I left AND after around seven years to become an engineering manager at
+Interactive Investor, where my communication skills finally got proper use.
+Being a hotshot engineer is fine; being an engineer who can also talk to
+people turns out to be just as valuable. Two years later, with a decade in my
+back pocket, I founded Consul Tech Ltd.
+
+## Off the clock
+
+- Racing things, real and simulated: F1, WEC, WRC, MotoGP, a sportscar and a
+  super naked sports bike, and track days when I can get to one.
+- Heavy metal: prog, djent, technical metal. It is not noise, it is precision
+  engineering with more distortion.
+- Ancient history, especially Rome, which is where the company name comes
+  from. I am also learning sword fighting at the Manchester School of Arms
+  (HEMA).
+- A private pilot's licence in planning, after a lifetime of dreaming about
+  flying.
+- A home "cloud" of my own: music, films, photos and even local AI, all stored
+  and served from my house, because paying for services is a trap I chose not
+  to fall into.
+- A video game I am building, in the endless evenings between engagements.
+- Sci-fi, especially Dune, my favourite since childhood, plus strong opinions
+  about cinematography that I will happily share at length.
+- Technology that helps people: medical tech, food tech, cybernetics. And
+  neuroscience and computational neuroscience, for when I am not being paid
+  to think about servers.

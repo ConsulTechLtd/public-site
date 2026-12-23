@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { z } from "zod";
 import {
   brandSchema,
+  companyFrontmatterSchema,
   portfolioDocumentSchema,
   profileFrontmatterSchema,
   servicesSchema,
@@ -11,6 +12,7 @@ import {
   slugSchema,
   testimonialDocumentSchema,
   type Brand,
+  type Company,
   type PortfolioProject,
   type Profile,
   type Service,
@@ -163,6 +165,14 @@ export function loadServices(): Service[] {
   const file = path.join(contentRoot(), "services.json");
   const data = validate(servicesSchema, parseJson(file), file);
   return data.services;
+}
+
+/** Company narrative (company.md): tagline, founder quote, body. */
+export function loadCompany(): Company {
+  const file = path.join(contentRoot(), "company.md");
+  const { data, body } = parseFrontmatter(file);
+  const frontmatter = validate(companyFrontmatterSchema, data, file);
+  return { ...frontmatter, body };
 }
 
 /** Personal details and biography (profile.md). */

@@ -8,7 +8,7 @@ const NAV_LINKS: readonly NavLink[] = [
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/testimonials", label: "Testimonials" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "Meet the team" },
   { href: "/contact", label: "Contact" },
 ];
 

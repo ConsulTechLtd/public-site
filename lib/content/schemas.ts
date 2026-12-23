@@ -134,6 +134,25 @@ export type Profile = ProfileFrontmatter & {
 };
 
 // ---------------------------------------------------------------------------
+// content/company.md — the company narrative (frontmatter + Markdown body)
+// ---------------------------------------------------------------------------
+
+export const companyFrontmatterSchema = z.object({
+  _comment: comment,
+  /** Promise line under the company name on the home page hero. */
+  tagline: z.string().min(1),
+  /** Founder pull quote, shown in the quote band on the home page. */
+  quote: z.string().min(1),
+});
+
+export type CompanyFrontmatter = z.infer<typeof companyFrontmatterSchema>;
+
+export type Company = CompanyFrontmatter & {
+  /** Markdown body: story, how we work, company facts. Rendered on home. */
+  body: string;
+};
+
+// ---------------------------------------------------------------------------
 // content/services.json — consultancy offerings
 // ---------------------------------------------------------------------------
 

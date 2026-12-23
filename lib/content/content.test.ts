@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   loadBrand,
+  loadCompany,
   loadPortfolio,
   loadProfile,
   loadServices,
@@ -38,6 +39,13 @@ describe("committed content", () => {
     const profile = loadProfile();
     expect(profile.name).not.toHaveLength(0);
     expect(profile.body.length).toBeGreaterThan(0);
+  });
+
+  it("loads a valid company.md", () => {
+    const company = loadCompany();
+    expect(company.tagline.length).toBeGreaterThan(0);
+    expect(company.quote.length).toBeGreaterThan(0);
+    expect(company.body.length).toBeGreaterThan(0);
   });
 
   it("loads every portfolio case study, newest first", () => {

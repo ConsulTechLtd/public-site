@@ -3,14 +3,18 @@ import { Prose } from "@/components/prose";
 import { formatPeriod } from "@/lib/format";
 import {
   getFeatured,
+  loadCompany,
   loadPortfolio,
   loadProfile,
   loadServices,
+  loadSite,
   loadTestimonials,
   renderMarkdown,
 } from "@/lib/content";
 
 export default function HomePage() {
+  const site = loadSite();
+  const company = loadCompany();
   const profile = loadProfile();
   const services = loadServices();
   const featured = getFeatured(loadPortfolio()).slice(0, 3);
@@ -24,10 +28,9 @@ export default function HomePage() {
           id="intro"
           className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-primary text-balance"
         >
-          {profile.name}
+          {site.company.name}
         </h1>
-        <p className="mt-3 text-lg text-muted-foreground">{profile.role}</p>
-        <p className="mt-4 max-w-prose text-lg leading-8">{profile.tagline}</p>
+        <p className="mt-4 max-w-prose text-lg leading-8">{company.tagline}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/contact"
@@ -44,12 +47,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Founder's pull quote: the company voice with a human signature. */}
+      <section aria-label="From our founder">
+        <figure className="rounded-lg bg-surface p-5 sm:p-6">
+          <span
+            aria-hidden="true"
+            className="font-heading text-4xl leading-none text-accent"
+          >
+            {"“"}
+          </span>
+          <blockquote className="mt-1 max-w-prose text-lg leading-8">
+            {company.quote}
+          </blockquote>
+          <figcaption className="mt-4 text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">{profile.name}</span>,{" "}
+            {profile.role}
+          </figcaption>
+        </figure>
+      </section>
+
       <section aria-labelledby="services">
         <h2
           id="services"
           className="text-2xl font-bold tracking-tight text-primary"
         >
-          What I do
+          What we do
         </h2>
         <ul className="mt-5 grid gap-4 sm:grid-cols-3">
           {services.map((service) => (
@@ -66,9 +88,17 @@ export default function HomePage() {
             href="/services"
             className="underline underline-offset-4 hover:text-primary"
           >
-            More about how I work →
+            More about how we work →
           </Link>
         </p>
+      </section>
+
+      {/* Company narrative (content/company.md): story, how we work, facts. */}
+      <section aria-label="Company story">
+        <Prose
+          className="[&_h2:first-of-type]:mt-0"
+          html={renderMarkdown(company.body)}
+        />
       </section>
 
       <section aria-labelledby="featured">
@@ -133,7 +163,7 @@ export default function HomePage() {
                   aria-hidden="true"
                   className="font-heading text-4xl leading-none text-accent"
                 >
-                  {"\u201C"}
+                  {"“"}
                 </span>
                 <Prose
                   className="[&_p:first-of-type]:mt-1"

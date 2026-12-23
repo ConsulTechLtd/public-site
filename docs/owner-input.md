@@ -33,6 +33,7 @@ content/
   site.json          company facts, contact, socials, legal   -> you fill in
   brand.json         brand colours + font tokens              -> you fill in
   profile.md         your name/role/tagline + biography       -> you (or I draft from your CV)
+  company.md         company narrative: tagline, quote, story -> owner-supplied 2026-12-23
   services.json      service descriptions                     -> drafted, you review
   portfolio/         one .md per case study                   -> 8 real; add more anytime
   testimonials/      one .md per testimonial                  -> 1 real; more coming
@@ -84,7 +85,8 @@ Brand tokens, consumed by the Tailwind theme in Task 5.
 ### `content/profile.md`
 
 Frontmatter holds your identity; the Markdown body is your biography, rendered
-on `/about`.
+on the Meet the team page (`/about`). Rewritten 2026-12-23 as a personal,
+first-person story from owner-supplied material.
 
 | Frontmatter field | Notes                                                                                 |
 | ----------------- | ------------------------------------------------------------------------------------- |
@@ -96,6 +98,15 @@ on `/about`.
 | `certifications`  | Optional list of `{ name, issuer, year }`; rendered muted on `/about`. Keep it short. |
 
 Send me the CV and I will draft the body from it; you approve and edit.
+
+### `content/company.md`
+
+The company narrative rendered on the home page. Frontmatter: `tagline` (the
+hero promise line under the company name) and `quote` (the founder pull
+quote). The Markdown body carries the story (Roman consuls, curule chair,
+founding), how we work (values), and the company facts (registered, insured,
+Manchester, growth plans). Owner-supplied 2026-12-23; edit freely, both the
+build and CI schema-check it.
 
 ### `content/portfolio/<slug>.md`
 
@@ -172,6 +183,12 @@ chat and I'll transcribe from it — the file itself never enters the repo.
       2026-12-18: registration pending, accountant ready)
 - [ ] Headshot (optional) → `public/brand/headshot.jpg` (new shoot pending)
 - [ ] Review services copy → `content/services.json`
+- [x] Company narrative → `content/company.md` (owner-supplied 2026-12-23:
+      consul origin story, SAS-vs-standing-armies positioning, values,
+      registration/insurance facts, growth plans)
+- [x] Personal story for the team page → `content/profile.md` (owner-supplied
+      2026-12-23). Nav label is "Meet the team", URL stays `/about`
+      (owner decision 2026-12-23)
 - [x] Real case studies (8 drafted from CV/LinkedIn; metrics gaps marked) →
       `content/portfolio/`
 - [x] Testimonials so far → `content/testimonials/` (owner consolidating more)

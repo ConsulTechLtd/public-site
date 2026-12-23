@@ -139,12 +139,15 @@ preference respected with no saved choice.
       tap, outside tap and Escape; no navbar reflow). A native select was
       tried first but its hitbox only covered the label, and the two-row
       variant looked wrong (owner feedback). Desktop link row unchanged
-- [ ] Refocus home page on Consul Tech Ltd as a company; reframe hero as a
-      quote/voice from Armin about what the company does (owner: site reads
-      as a personal site; company info to be supplied)
-- [ ] `/about` (or renamed page, see owner decision) becomes more personal:
-      a short human story alongside the professional facts (owner: current
-      copy is too CV-like; info to be supplied)
+- [x] Home page refocused on Consul Tech Ltd as a company: company-name hero
+      with tagline, founder pull-quote band (consul/SAS positioning), "What we
+      do" in company voice, company narrative from the new `content/company.md`
+      (story, how we work, facts); selected work and testimonials kept
+      (2026-12-23, owner-supplied copy)
+- [x] `/about` relabelled "Meet the team" in the nav (URL unchanged per owner):
+      personal first-person story from childhood to founding, off-the-clock
+      interests with light British humour; certifications and CV-on-request
+      kept (owner-supplied 2026-12-23)
 
 ## Awaiting owner input (not blocking Tasks 1–4)
 

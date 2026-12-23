@@ -3,8 +3,9 @@ import { Prose } from "@/components/prose";
 import { loadProfile, loadSite, renderMarkdown } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Background, experience and approach.",
+  title: "Meet the team",
+  description:
+    "The person behind Consul Tech Ltd: the story so far, and who I am outside the code.",
 };
 
 export default function AboutPage() {
@@ -13,11 +14,12 @@ export default function AboutPage() {
   return (
     <div>
       <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
-        {profile.name}
+        Meet the team
       </h1>
       <p className="mt-1 text-muted-foreground">
-        {profile.role} · {profile.location}
+        {profile.name} · {profile.role} · {profile.location}
       </p>
+      <p className="mt-4 max-w-prose text-lg leading-8">{profile.tagline}</p>
 
       <Prose className="mt-8" html={renderMarkdown(profile.body)} />
 
