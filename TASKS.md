@@ -129,6 +129,23 @@ green.
 **Acceptance:** both themes readable and on-brand; toggle persists; system
 preference respected with no saved choice.
 
+## Task 8 — Owner feedback round 1 (2026-12-23)
+
+- [x] Desktop: gap between theme toggle and first nav link now matches the
+      gap between nav links (owner: toggle sat too close to "Home")
+- [x] Mobile: navbar menu replaced with a themed native dropdown (select):
+      one control, large tap targets, OS picker; no header reflow while
+      open. The control sits on its own full-width row under the logo
+      (logo and theme toggle share the first row), verified at 360-390px
+      with no clipping. Desktop link row unchanged (owner: stacked menu
+      was awkward)
+- [ ] Refocus home page on Consul Tech Ltd as a company; reframe hero as a
+      quote/voice from Armin about what the company does (owner: site reads
+      as a personal site; company info to be supplied)
+- [ ] `/about` (or renamed page, see owner decision) becomes more personal:
+      a short human story alongside the professional facts (owner: current
+      copy is too CV-like; info to be supplied)
+
 ## Awaiting owner input (not blocking Tasks 1–4)
 
 Full format spec, examples and hand-over options:

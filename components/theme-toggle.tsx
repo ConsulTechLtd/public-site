@@ -38,7 +38,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Toggle theme"
-      className="inline-flex items-center justify-center rounded-md border p-2 text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+      className="inline-flex items-center justify-center rounded-md border p-2 text-muted-foreground transition-colors hover:border-primary hover:text-foreground sm:mr-3"
     >
       <svg
         aria-hidden="true"
