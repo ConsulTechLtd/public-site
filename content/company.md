@@ -16,7 +16,7 @@ finished, and with no incentive to drag the work out.
 
 It is also, we admit, a good excuse for word play. "Consul" plus "Tech" lands
 close to "consultant" when you say it out loud. The word play was never the
-plan, but it sticks. Maybe, could just be my accent.
+plan, but it sticks. Then again, could just be my accent.
 
 The logo is a curule chair, the seat the Consuls governed from. It seemed only
 right that the mark on the website is a very old, very serious chair with a
