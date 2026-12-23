@@ -71,7 +71,28 @@ export function NavMenu({ links }: { links: readonly NavLink[] }) {
               <path d="M2 4h12M2 8h12M2 12h12" />
             )}
           </svg>
-          {open ? "Close" : "Menu"}
+          {/* Stacked labels: both words sit invisibly in the same grid
+              cell, so the cell always reserves the wider of the two and
+              the button (and the navbar) never shifts width when toggling.
+              visibility:hidden + aria-hidden keep them out of the a11y
+              tree, so the accessible name stays the visible label. */}
+          <span className="inline-grid">
+            <span
+              className="invisible col-start-1 row-start-1"
+              aria-hidden="true"
+            >
+              Menu
+            </span>
+            <span
+              className="invisible col-start-1 row-start-1"
+              aria-hidden="true"
+            >
+              Close
+            </span>
+            <span className="col-start-1 row-start-1">
+              {open ? "Close" : "Menu"}
+            </span>
+          </span>
         </button>
         {/* Overlay panel. Absolute against the sticky header, so it drops
             below the bar without pushing anything; bg + blur keep it
