@@ -50,7 +50,3 @@ Vitest. The important one is the content validity suite: it runs the real loader
 ## AI usage
 
 This site was built with AI assistance (an OpenCode coding agent, configured in `opencode.jsonc`). The division of labour: the owner supplies every fact, every strategic decision and the copy he wants to stand behind; the agent writes the code, drafts and validates, and records the reasoning in `docs/adr/`. All public copy is owner-approved. The repository is deliberately public because the build itself is part of the service proposition.
-
-## House style
-
-British English, sentence-case headings, Oxford commas, and no em or en dashes in public copy. The gold accent is decorative only and never carries small text on light backgrounds.
