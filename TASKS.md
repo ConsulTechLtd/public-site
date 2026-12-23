@@ -172,6 +172,10 @@ preference respected with no saved choice.
       the blocker; fix plan supplied to owner
 - [x] Owner copy rules recorded: Oxford comma, semicolon before lists
       (`docs/owner-input.md`)
+- [x] Repository cleanup and README (2026-12-23): removed unused Next.js
+      boilerplate assets (`public/*.svg`), the unreferenced original logo
+      JPEG (still in git history) and a stale `.gitkeep`; README rewritten
+      (what/why, layout, dev commands, tests, AI usage, house style)
 
 Backlog (owner, non-blocking): more testimonials; case-study `OWNER:` metrics;
 VAT number when registered; headshot photo; intro video plan (owner to create
