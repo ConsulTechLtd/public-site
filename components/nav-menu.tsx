@@ -1,65 +1,110 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 export type NavLink = { href: string; label: string };
 
 /**
- * Main navigation. Client component because the active link is marked with
- * aria-current and the mobile dropdown navigates on change. Works with
- * static export: usePathname reads the runtime path, no server needed.
+ * Main navigation. Client component so the mobile menu can toggle and the
+ * active link can be marked with aria-current. Works with static export:
+ * usePathname reads the runtime path, no server needed.
  *
- * On small screens this is a single native <select>: one themed control with
- * generous tap targets and the OS picker, instead of a stack of links that
- * reflows the header while open. Desktop keeps the plain link row.
+ * Mobile gets a disclosure menu: a compact button on the single header row
+ * plus an overlay panel below the header. The panel is absolutely
+ * positioned, so opening it never reflows the navbar, and the rows are
+ * full-width with generous tap targets. Desktop keeps the plain link row.
  */
 export function NavMenu({ links }: { links: readonly NavLink[] }) {
-  const router = useRouter();
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  const activeHref = links.find((link) => isActive(link.href))?.href ?? "";
+  // Close on outside tap or Escape while open.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
 
   return (
     <>
-      {/* Mobile dropdown. The wrapper carries the border (muted, like the
-          theme toggle) and the select stays borderless inside it. */}
-      <div className="relative flex w-full items-center rounded-md border text-muted-foreground sm:hidden">
-        <label htmlFor="mobile-nav" className="sr-only">
-          Menu
-        </label>
-        <select
+      {/* display:contents at every breakpoint: the wrapper never becomes a
+          box, so it adds no flex gap on desktop and its children lay out
+          directly in the header row on mobile. The ref still works for the
+          outside-tap containment check. */}
+      <div ref={wrapRef} className="contents">
+        <button
+          type="button"
+          className="sm:hidden inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium hover:border-primary"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          >
+            {open ? (
+              <path d="M3 3l10 10M13 3L3 13" />
+            ) : (
+              <path d="M2 4h12M2 8h12M2 12h12" />
+            )}
+          </svg>
+          {open ? "Close" : "Menu"}
+        </button>
+        {/* Overlay panel. Absolute against the sticky header, so it drops
+            below the bar without pushing anything; bg + blur keep it
+            readable over content. */}
+        <nav
           id="mobile-nav"
-          value={activeHref}
-          onChange={(event) => router.push(event.target.value)}
-          className="appearance-none rounded-md bg-transparent py-2 pl-3 pr-9 text-sm font-medium text-foreground"
+          aria-label="Main"
+          className={`absolute inset-x-0 top-full sm:hidden border-b bg-background ${
+            open ? "" : "hidden"
+          }`}
         >
-          {/* Shown on pages outside the nav (e.g. /legal) where nothing is
-              active, so the control never renders blank. */}
-          <option value="" disabled hidden>
-            Menu
-          </option>
-          {links.map((link) => (
-            <option key={link.href} value={link.href}>
-              {link.label}
-            </option>
-          ))}
-        </select>
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute right-2.5 h-4 w-4"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M4 6l4 4 4-4" />
-        </svg>
+          <ul className="py-2">
+            {links.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`block px-6 py-3 text-base underline-offset-4 hover:underline ${
+                      active
+                        ? "font-semibold text-primary"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </div>
       <nav aria-label="Main" className="hidden sm:block">
         <ul className="flex items-center gap-x-5">

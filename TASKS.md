@@ -133,12 +133,12 @@ preference respected with no saved choice.
 
 - [x] Desktop: gap between theme toggle and first nav link now matches the
       gap between nav links (owner: toggle sat too close to "Home")
-- [x] Mobile: navbar menu replaced with a themed native dropdown (select):
-      one control, large tap targets, OS picker; no header reflow while
-      open. The control sits on its own full-width row under the logo
-      (logo and theme toggle share the first row), verified at 360-390px
-      with no clipping. Desktop link row unchanged (owner: stacked menu
-      was awkward)
+- [x] Mobile: navbar menu replaced with a disclosure panel: compact Menu
+      button on the single header row opens a full-width overlay panel
+      below the header (48px tap rows, solid background, closes on link
+      tap, outside tap and Escape; no navbar reflow). A native select was
+      tried first but its hitbox only covered the label, and the two-row
+      variant looked wrong (owner feedback). Desktop link row unchanged
 - [ ] Refocus home page on Consul Tech Ltd as a company; reframe hero as a
       quote/voice from Armin about what the company does (owner: site reads
       as a personal site; company info to be supplied)
