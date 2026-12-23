@@ -159,14 +159,17 @@ preference respected with no saved choice.
 - [x] GoatCounter analytics integration (privacy-friendly: no cookies, no
       unique identifiers, no personal data, no consent banner needed): script
       and legal-page note emit only once `analytics.goatcounter` is set in
-      `site.json`; owner to create the free account and supply the code
+      `site.json`; owner supplied the code (`consul-tech-ltd`) 2026-12-23 and
+      it is live
 - [x] Headshot slot: team page renders `profile.headshot` as a circular
       portrait (`next/image`, unoptimized for static export); renders the
       moment the owner drops a file in `public/brand/` and sets the path
-- [x] Email deliverability audit (DNS): found no SPF, no DKIM, no DMARC and a
-      single MX at `smtp.google.com` (Google's outbound server, not an inbound
-      MX), so `contact@consultechltd.co.uk` cannot receive mail today; findings
-      and fix plan supplied to owner (needs a mail-host decision first)
+- [x] Email deliverability audit (DNS, 2026-12-23): SPF and DKIM (selector
+      `google`) are present and resolving; DMARC is absent; the single MX
+      points at `smtp.google.com` (Google's outbound submission server)
+      instead of Google's inbound set (`aspmx.l.google.com` + alts), so
+      inbound mail to `contact@` and `arminpudic@` bounces. MX replacement is
+      the blocker; fix plan supplied to owner
 - [x] Owner copy rules recorded: Oxford comma, semicolon before lists
       (`docs/owner-input.md`)
 

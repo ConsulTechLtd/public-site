@@ -201,9 +201,8 @@ chat and I'll transcribe from it — the file itself never enters the repo.
       `content/portfolio/`
 - [x] Testimonials so far → `content/testimonials/` (owner consolidating more)
 - [x] Analytics decision (owner, 2026-12-23): GoatCounter, privacy-friendly.
-      Integration landed; you create the free account at goatcounter.com and
-      put the site code in `content/site.json` (`analytics.goatcounter`) and
-      it switches on
+      Integration landed; owner created the account and supplied the code
+      (`consul-tech-ltd`) the same day; script and legal note are live
 - [ ] Email deliverability: DNS check 2026-12-23 found no SPF, no DKIM, no
       DMARC and a single MX pointing at `smtp.google.com` (Google's outbound
       server), so `contact@consultechltd.co.uk` cannot receive mail today.
