@@ -12,6 +12,13 @@ certifications:
   - name: "Microsoft Management Excellence"
     issuer: "Microsoft"
     year: 2022
+# Personal links (the company's socials live in site.json). Shown muted at
+# the end of the story on /about.
+links:
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/armin-pudic/"
+  - label: "GitHub"
+    url: "https://github.com/Darth-Arminius"
 ---
 
 Today the team is one determined engineer, and that engineer is me. Before you

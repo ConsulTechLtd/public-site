@@ -115,6 +115,12 @@ export const certificationSchema = z.object({
   year: z.number().int().min(1950).max(2100),
 });
 
+export const profileLinkSchema = z.object({
+  label: z.string().min(1),
+  /** Absolute URL, e.g. a personal social profile. */
+  url: z.url(),
+});
+
 export const profileFrontmatterSchema = z.object({
   name: z.string().min(1),
   role: z.string().min(1),
@@ -124,6 +130,10 @@ export const profileFrontmatterSchema = z.object({
   headshot: z.string().min(1).nullish(),
   /** Optional; rendered muted on /about. Owner guidance: keep this list short. */
   certifications: z.array(certificationSchema).optional(),
+  /** Personal links (e.g. private socials), shown muted on /about. The
+   * company-wide socials live in site.json; these are personal to the
+   * profile owner and rendered at the end of the story. */
+  links: z.array(profileLinkSchema).optional(),
 });
 
 export type ProfileFrontmatter = z.infer<typeof profileFrontmatterSchema>;

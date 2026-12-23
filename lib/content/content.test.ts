@@ -39,6 +39,9 @@ describe("committed content", () => {
     const profile = loadProfile();
     expect(profile.name).not.toHaveLength(0);
     expect(profile.body.length).toBeGreaterThan(0);
+    for (const link of profile.links ?? []) {
+      expect(link.url).toMatch(/^https:\/\//);
+    }
   });
 
   it("loads a valid company.md", () => {

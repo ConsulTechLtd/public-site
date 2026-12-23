@@ -10,6 +10,10 @@ These apply to all public-facing copy (content files, page text, metadata):
   restructure the sentence. (Code comments and internal docs are exempt;
   the rule is about what the public reads.)
 - Sentence-case headings and taglines; avoid Title Case "shouting".
+- **Oxford comma in all lists** (owner, 2026-12-23).
+- **Prefer a semicolon over a colon** when a list follows the clause
+  (owner, 2026-12-23). A colon is still fine where it introduces a single
+  idea rather than a list.
 
 ## Everything you need to provide for the site lives in a fixed set of files,
 
@@ -88,14 +92,15 @@ Frontmatter holds your identity; the Markdown body is your biography, rendered
 on the Meet the team page (`/about`). Rewritten 2026-12-23 as a personal,
 first-person story from owner-supplied material.
 
-| Frontmatter field | Notes                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| `name`            | How you want to be displayed                                                          |
-| `role`            | e.g. `"Senior Software Engineer & Technical Leader"`                                  |
-| `location`        | e.g. `"Manchester, UK"`                                                               |
-| `tagline`         | One sentence: what you do, and for whom                                               |
-| `headshot`        | Optional path, e.g. `"/brand/headshot.jpg"`; `null` for now                           |
-| `certifications`  | Optional list of `{ name, issuer, year }`; rendered muted on `/about`. Keep it short. |
+| Frontmatter field | Notes                                                                                                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`            | How you want to be displayed                                                                                                                                                                            |
+| `role`            | e.g. `"Senior Software Engineer & Technical Leader"`                                                                                                                                                    |
+| `location`        | e.g. `"Manchester, UK"`                                                                                                                                                                                 |
+| `tagline`         | One sentence: what you do, and for whom                                                                                                                                                                 |
+| `headshot`        | Optional path, e.g. `"/brand/headshot.jpg"`; `null` for now                                                                                                                                             |
+| `certifications`  | Optional list of `{ name, issuer, year }`; rendered muted on `/about`. Keep it short.                                                                                                                   |
+| `links`           | Optional list of `{ label, url }`: personal profiles (e.g. your own LinkedIn and GitHub), rendered muted under "Find me on" on `/about`. The company's socials live in `site.json`; these are personal. |
 
 Send me the CV and I will draft the body from it; you approve and edit.
 

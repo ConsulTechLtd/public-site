@@ -23,6 +23,27 @@ export default function AboutPage() {
 
       <Prose className="mt-8" html={renderMarkdown(profile.body)} />
 
+      {profile.links && profile.links.length > 0 && (
+        <section className="mt-12 max-w-prose">
+          <h2 className="text-sm font-medium text-muted-foreground">
+            Find me on
+          </h2>
+          <ul className="mt-2 flex flex-col gap-1 text-sm">
+            {profile.links.map((link) => (
+              <li key={link.url}>
+                <a
+                  href={link.url}
+                  rel="me"
+                  className="underline underline-offset-4 hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {profile.certifications && profile.certifications.length > 0 && (
         <section className="mt-12 max-w-prose">
           <h2 className="text-sm font-medium text-muted-foreground">
