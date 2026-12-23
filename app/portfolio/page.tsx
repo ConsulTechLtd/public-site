@@ -6,7 +6,7 @@ import { loadPortfolio } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "Case studies: software delivery, technical leadership and " +
+    "Case studies: software delivery, technical leadership, and " +
     "management engagements.",
 };
 
@@ -18,8 +18,9 @@ export default function PortfolioPage() {
         Portfolio
       </h1>
       <p className="mt-3 max-w-prose text-muted-foreground">
-        Engagements across fintech, e-commerce, energy, healthtech and
-        logistics: delivery turnarounds, modernisation and technical leadership.
+        Engagements across fintech, e-commerce, energy, healthtech, and
+        logistics: delivery turnarounds, modernisation, and technical
+        leadership.
       </p>
       <ul className="mt-8 grid gap-4">
         {projects.map((project) => (

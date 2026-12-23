@@ -16,9 +16,9 @@ export default function ContactPage() {
       </h1>
       <p className="mt-4">
         Available for contract roles and short engagements in software
-        development, technical leadership and technical management. Outside IR35
-        is my preference; I&apos;m also open to Inside IR35 contracts where the
-        terms are right. The fastest way to reach me:
+        development, technical leadership, and technical management. Outside
+        IR35 is our preference; We&apos;re also open to Inside IR35 contracts
+        where the terms are right. The fastest way to reach us:
       </p>
       <ul className="mt-6 flex flex-col gap-3">
         <li>
@@ -35,7 +35,7 @@ export default function ContactPage() {
             className="underline underline-offset-4 hover:text-primary"
             rel="me"
           >
-            LinkedIn profile
+            Company LinkedIn profile
           </a>
         </li>
         <li>
@@ -44,7 +44,7 @@ export default function ContactPage() {
             className="underline underline-offset-4 hover:text-primary"
             rel="me"
           >
-            GitHub
+            Company GitHub
           </a>
         </li>
         {extra.map((link) => (

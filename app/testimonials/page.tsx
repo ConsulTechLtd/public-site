@@ -15,7 +15,7 @@ export default function TestimonialsPage() {
         Testimonials
       </h1>
       <p className="mt-3 max-w-prose text-muted-foreground">
-        Recommendations from clients and managers I&apos;ve worked with,
+        Recommendations from clients and managers We&apos;ve worked with,
         published with their permission.
       </p>
       <ul

@@ -39,7 +39,7 @@ const brand = loadBrand();
 
 const DESCRIPTION =
   "Independent technical consultancy: software development, technical " +
-  "leadership and technical management, based in Manchester, UK.";
+  "leadership, and technical management, based in Manchester, UK.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
