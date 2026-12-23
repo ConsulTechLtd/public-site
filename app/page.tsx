@@ -31,6 +31,17 @@ export default function HomePage() {
           {site.company.name}
         </h1>
         <p className="mt-4 max-w-prose text-lg leading-8">{company.tagline}</p>
+        {site.availability && (
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 rounded-full ${
+                site.availability.open ? "bg-accent" : "bg-muted-foreground/60"
+              }`}
+            />
+            {site.availability.label}
+          </p>
+        )}
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/contact"

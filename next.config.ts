@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // Emit /about/index.html instead of /about.html: GitHub Pages only serves
   // extensionless URLs from directories, so this keeps links clean (ADR 0001).
   trailingSlash: true,
+  // Static export on GitHub Pages has no image optimisation service; serve
+  // original files (e.g. the owner headshot) instead of failing at build.
+  images: { unoptimized: true },
   experimental: {
     agentFeedback: false,
   },

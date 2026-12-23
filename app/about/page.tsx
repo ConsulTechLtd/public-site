@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Prose } from "@/components/prose";
 import { loadProfile, loadSite, renderMarkdown } from "@/lib/content";
 
@@ -20,6 +21,20 @@ export default function AboutPage() {
         {profile.name} · {profile.role} · {profile.location}
       </p>
       <p className="mt-4 max-w-prose text-lg leading-8">{profile.tagline}</p>
+
+      {/* Headshot slot: renders once the owner drops a photo into
+          /public/brand and sets `headshot` in content/profile.md. */}
+      {profile.headshot && (
+        <div className="relative mt-8 h-28 w-28 sm:h-32 sm:w-32">
+          <Image
+            src={profile.headshot}
+            alt={`Portrait of ${profile.name}`}
+            fill
+            sizes="(min-width: 640px) 8rem, 7rem"
+            className="rounded-full object-cover"
+          />
+        </div>
+      )}
 
       <Prose className="mt-8" html={renderMarkdown(profile.body)} />
 

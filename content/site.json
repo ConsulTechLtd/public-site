@@ -1,5 +1,5 @@
 {
-  "_comment": "Company facts, real values as of 2026-12-17. Validated at build time. vatNumber stays null (the legal page then shows 'Not VAT registered') until the company VAT-registers; owner to supply the number then.",
+  "_comment": "Company facts, real values as of 2026-12-17. Validated at build time. vatNumber stays null (the legal page then shows 'Not VAT registered') until the company VAT-registers; owner to supply the number then. analytics.goatcounter stays null until the GoatCounter account exists; set the site code and the tracking script plus the legal note light up. availability drives the home-page badge.",
   "company": {
     "name": "Consul Tech Ltd",
     "registrationNumber": "17493820",
@@ -15,5 +15,12 @@
     "linkedin": "https://www.linkedin.com/company/consul-tech-ltd",
     "github": "https://github.com/ConsulTechLtd",
     "extra": []
+  },
+  "analytics": {
+    "goatcounter": null
+  },
+  "availability": {
+    "open": true,
+    "label": "Taking on new missions"
   }
 }

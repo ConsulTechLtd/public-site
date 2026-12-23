@@ -57,18 +57,20 @@ docs/
 
 Company facts and contact details. Fields:
 
-| Field                        | Notes                                                        |
-| ---------------------------- | ------------------------------------------------------------ |
-| `company.name`               | Legal trading name — confirm exact wording                   |
-| `company.registrationNumber` | Companies House number (e.g. `12345678`)                     |
-| `company.registeredOffice`   | Full registered office address                               |
-| `company.vatNumber`          | Optional; `null` if not VAT registered                       |
-| `location`                   | Company location, e.g. `"Manchester, United Kingdom"`        |
-| `contact.email`              | Enquiries address — must be a real, receiving mailbox        |
-| `contact.phone`              | Optional; `null` recommended (spam magnet on public sites)   |
-| `socials.linkedin`           | Your LinkedIn profile URL                                    |
-| `socials.github`             | GitHub profile or org URL                                    |
-| `socials.extra`              | Optional list of `{ "label", "url" }` — e.g. X/Twitter, blog |
+| Field                        | Notes                                                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `company.name`               | Legal trading name — confirm exact wording                                                                 |
+| `company.registrationNumber` | Companies House number (e.g. `12345678`)                                                                   |
+| `company.registeredOffice`   | Full registered office address                                                                             |
+| `company.vatNumber`          | Optional; `null` if not VAT registered                                                                     |
+| `location`                   | Company location, e.g. `"Manchester, United Kingdom"`                                                      |
+| `contact.email`              | Enquiries address — must be a real, receiving mailbox                                                      |
+| `contact.phone`              | Optional; `null` recommended (spam magnet on public sites)                                                 |
+| `socials.linkedin`           | Your LinkedIn profile URL                                                                                  |
+| `socials.github`             | GitHub profile or org URL                                                                                  |
+| `socials.extra`              | Optional list of `{ "label", "url" }` — e.g. X/Twitter, blog                                               |
+| `analytics.goatcounter`      | GoatCounter site code once the account exists; `null` (default) emits no tracking script and no legal note |
+| `availability`               | Optional `{ "open": true, "label": "..." }` badge in the home hero; delete or set `null` to hide it        |
 
 JSON has no comments — the `_comment` key at the top of each JSON file is for
 notes to the reader and is ignored by the site.
@@ -98,7 +100,7 @@ first-person story from owner-supplied material.
 | `role`            | e.g. `"Senior Software Engineer & Technical Leader"`                                                                                                                                                    |
 | `location`        | e.g. `"Manchester, UK"`                                                                                                                                                                                 |
 | `tagline`         | One sentence: what you do, and for whom                                                                                                                                                                 |
-| `headshot`        | Optional path, e.g. `"/brand/headshot.jpg"`; `null` for now                                                                                                                                             |
+| `headshot`        | Optional path, e.g. `"/brand/headshot.jpg"`: drop the file in `public/brand/` and set the path here; the team page then renders it as a circular portrait. `null` for now (shoot pending)               |
 | `certifications`  | Optional list of `{ name, issuer, year }`; rendered muted on `/about`. Keep it short.                                                                                                                   |
 | `links`           | Optional list of `{ label, url }`: personal profiles (e.g. your own LinkedIn and GitHub), rendered muted under "Find me on" on `/about`. The company's socials live in `site.json`; these are personal. |
 
@@ -186,7 +188,8 @@ chat and I'll transcribe from it — the file itself never enters the repo.
       `content/site.json` (`vatNumber`). Until then `/legal` renders
       "Not VAT registered", which is the correct public statement (owner
       2026-12-18: registration pending, accountant ready)
-- [ ] Headshot (optional) → `public/brand/headshot.jpg` (new shoot pending)
+- [ ] Headshot (optional) → `public/brand/headshot.jpg` (new shoot pending;
+      the team-page slot is built and renders the moment the path is set)
 - [ ] Review services copy → `content/services.json`
 - [x] Company narrative → `content/company.md` (owner-supplied 2026-12-23:
       consul origin story, SAS-vs-standing-armies positioning, values,
@@ -197,8 +200,15 @@ chat and I'll transcribe from it — the file itself never enters the repo.
 - [x] Real case studies (8 drafted from CV/LinkedIn; metrics gaps marked) →
       `content/portfolio/`
 - [x] Testimonials so far → `content/testimonials/` (owner consolidating more)
-- [ ] Analytics decision: none (recommended default) or privacy-friendly
-      (e.g. GoatCounter/Plausible) — tell me and it goes in Task 6
+- [x] Analytics decision (owner, 2026-12-23): GoatCounter, privacy-friendly.
+      Integration landed; you create the free account at goatcounter.com and
+      put the site code in `content/site.json` (`analytics.goatcounter`) and
+      it switches on
+- [ ] Email deliverability: DNS check 2026-12-23 found no SPF, no DKIM, no
+      DMARC and a single MX pointing at `smtp.google.com` (Google's outbound
+      server), so `contact@consultechltd.co.uk` cannot receive mail today.
+      Fix steps supplied to owner; needs a Google Workspace (or other mail
+      host) decision before the records can be written
 - [ ] Brand guidelines PDF, if one exists → `docs/brand-guidelines.pdf`
 
 ### Needed at deploy time (Task 4)

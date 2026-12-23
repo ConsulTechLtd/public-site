@@ -65,6 +65,22 @@ export const siteSchema = z.object({
       .array(z.object({ label: z.string().min(1), url: z.url() }))
       .optional(),
   }),
+  /** Privacy-friendly analytics. `goatcounter` is the site code from the
+   * GoatCounter dashboard; while null (the default) no tracking script is
+   * emitted and the legal page stays silent about analytics. */
+  analytics: z
+    .object({
+      goatcounter: z.string().min(1).nullish(),
+    })
+    .optional(),
+  /** Home-page availability badge. Set `open` false or remove the object
+   * to change or hide it. */
+  availability: z
+    .object({
+      open: z.boolean(),
+      label: z.string().min(1),
+    })
+    .nullish(),
 });
 
 export type Site = z.infer<typeof siteSchema>;

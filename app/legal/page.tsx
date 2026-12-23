@@ -42,6 +42,20 @@ export default function LegalPage() {
         </a>
         .
       </p>
+      {site.analytics?.goatcounter && (
+        <p className="mt-4 text-sm text-muted-foreground">
+          This site uses GoatCounter, a privacy-friendly analytics service: it
+          counts page views without cookies and without collecting personal
+          data, so no consent banner is needed.{" "}
+          <a
+            href="https://www.goatcounter.com/privacy"
+            className="underline underline-offset-4 hover:text-primary"
+          >
+            GoatCounter privacy policy
+          </a>
+          .
+        </p>
+      )}
     </div>
   );
 }

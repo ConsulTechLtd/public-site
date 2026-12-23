@@ -149,6 +149,33 @@ preference respected with no saved choice.
       interests with light British humour; certifications and CV-on-request
       kept (owner-supplied 2026-12-23)
 
+## Task 9 — Owner feedback round 2: polish & growth features (2026-12-23)
+
+- [x] JSON-LD structured data (`lib/seo.ts` + root layout): ProfessionalService
+      (company), Person (founder, cross-linked via `@id`, personal links in
+      `sameAs`) and WebSite entities; all facts from content files; unit tested
+- [x] Availability badge in the home hero, driven by `site.availability` in
+      `content/site.json` (owner-editable label and open/closed dot)
+- [x] GoatCounter analytics integration (privacy-friendly: no cookies, no
+      unique identifiers, no personal data, no consent banner needed): script
+      and legal-page note emit only once `analytics.goatcounter` is set in
+      `site.json`; owner to create the free account and supply the code
+- [x] Headshot slot: team page renders `profile.headshot` as a circular
+      portrait (`next/image`, unoptimized for static export); renders the
+      moment the owner drops a file in `public/brand/` and sets the path
+- [x] Email deliverability audit (DNS): found no SPF, no DKIM, no DMARC and a
+      single MX at `smtp.google.com` (Google's outbound server, not an inbound
+      MX), so `contact@consultechltd.co.uk` cannot receive mail today; findings
+      and fix plan supplied to owner (needs a mail-host decision first)
+- [x] Owner copy rules recorded: Oxford comma, semicolon before lists
+      (`docs/owner-input.md`)
+
+Backlog (owner, non-blocking): more testimonials; case-study `OWNER:` metrics;
+VAT number when registered; headshot photo; intro video plan (owner to create
+a Consul Tech Ltd YouTube channel, embed on the team page with transcript,
+link the channel in the footer); blog tabled for now (owner 2026-12-23: too
+much work); OG share image from the headshot once it exists.
+
 ## Awaiting owner input (not blocking Tasks 1–4)
 
 Full format spec, examples and hand-over options:

@@ -3,7 +3,8 @@ import { Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { loadBrand, loadSite } from "@/lib/content";
+import { loadBrand, loadProfile, loadSite } from "@/lib/content";
+import { buildStructuredData } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -36,6 +37,10 @@ const glacialIndifference = localFont({
 
 const site = loadSite();
 const brand = loadBrand();
+const profile = loadProfile();
+
+// Entity graph for search engines: company + founder + site, cross-linked.
+const STRUCTURED_DATA = JSON.stringify(buildStructuredData(site, profile));
 
 const DESCRIPTION =
   "Independent technical consultancy: software development, technical " +
@@ -110,6 +115,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-contrast focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-contrast"
@@ -125,6 +134,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        {/* Privacy-friendly analytics (GoatCounter: no cookies, no unique
+            identifiers, no personal data). Emitted only once the owner has
+            created the account and set the site code in site.json. */}
+        {site.analytics?.goatcounter && (
+          <script
+            async
+            src="https://gc.zgo.at/count.js"
+            data-goatcounter={`https://${site.analytics.goatcounter}.goatcounter.com/count`}
+          />
+        )}
       </body>
     </html>
   );
