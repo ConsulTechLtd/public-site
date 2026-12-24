@@ -242,8 +242,6 @@ export const testimonialFrontmatterSchema = z.object({
   role: z.string().min(1),
   company: z.string().min(1),
   companyUrl: z.url().nullish(),
-  /** Month the quote was given. */
-  date: yearMonth,
   featured: z.boolean().default(false),
 });
 

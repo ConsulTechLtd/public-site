@@ -125,7 +125,6 @@ describe("loadTestimonials", () => {
 author: "Older Person"
 role: "Manager"
 company: "Example Ltd"
-date: "2024-05"
 ---
 
 Quote.
@@ -134,7 +133,6 @@ Quote.
 author: "Newer Person"
 role: "CTO"
 company: "Example Ltd"
-date: "2025-09"
 ---
 
 Quote.

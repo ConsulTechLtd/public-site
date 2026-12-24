@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { formatYearMonth } from "@/lib/format";
 import { loadTestimonials, renderMarkdown } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -15,7 +14,7 @@ export default function TestimonialsPage() {
         Testimonials
       </h1>
       <p className="mt-3 max-w-prose text-muted-foreground">
-        Recommendations from clients and managers We&apos;ve worked with,
+        Recommendations from clients and managers we&apos;ve worked with,
         published with their permission.
       </p>
       <ul
@@ -62,9 +61,6 @@ export default function TestimonialsPage() {
                 ) : (
                   ` · ${testimonial.company}`
                 )}
-                {testimonial.date
-                  ? ` · ${formatYearMonth(testimonial.date)}`
-                  : ""}
               </p>
             </footer>
           </li>

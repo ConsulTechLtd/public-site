@@ -2,8 +2,7 @@
 author: "Jonty Gibson"
 role: "Professions Director"
 company: "Hippo"
-date: "2018-10"
-featured: true
+featured: false
 ---
 
 Armin is a very competent product developer who has shown an eagerness to expand his knowledge enhance his abilities and contribution to the team. His problem solving skills allow him to approach a new challenge or issue with confidence and his execution instills the team with confidence in his abilities.

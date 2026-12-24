@@ -17,8 +17,8 @@ export default function ServicesPage() {
       </h1>
       <p className="mt-4 max-w-prose">
         We take on contract engagements in software development, technical
-        leadership, and technical management. Outside IR35 is our preference;
-        We&apos;re also open to Inside IR35 contracts where the terms are right.
+        leadership, and technical management. Outside IR35 is our preference but
+        we&apos;re also open to Inside IR35 contracts where the terms are right.
       </p>
       <ul className="mt-8 grid gap-4">
         {services.map((service) => (

@@ -2,7 +2,7 @@
 name: "Armin Pudic"
 role: "Director & Principal Technical Consultant"
 location: "Manchester, UK"
-tagline: "Solving complex engineering challenges by delivering high-impact web, mobile & enterprise systems."
+tagline: "Solving complex engineering challenges by delivering high-impact web, mobile, and enterprise systems."
 headshot: null
 # Shown as a muted list on /about. Keep this list short (owner guidance).
 certifications:

@@ -205,7 +205,7 @@ export function loadPortfolio(
     );
 }
 
-/** All testimonials, most recent first (by date, then author). */
+/** All testimonials */
 export function loadTestimonials(
   dir = path.join(contentRoot(), "testimonials"),
 ): Testimonial[] {
@@ -221,10 +221,7 @@ export function loadTestimonials(
       );
       return { ...frontmatter, body };
     })
-    .sort(
-      (a, b) =>
-        b.date.localeCompare(a.date) || a.author.localeCompare(b.author),
-    );
+    .sort((a, b) => a.author.localeCompare(b.author));
 }
 
 // ---------------------------------------------------------------------------

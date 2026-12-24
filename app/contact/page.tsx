@@ -17,7 +17,7 @@ export default function ContactPage() {
       <p className="mt-4">
         Available for contract roles and short engagements in software
         development, technical leadership, and technical management. Outside
-        IR35 is our preference; We&apos;re also open to Inside IR35 contracts
+        IR35 is our preference but we&apos;re also open to Inside IR35 contracts
         where the terms are right. The fastest way to reach us:
       </p>
       <ul className="mt-6 flex flex-col gap-3">

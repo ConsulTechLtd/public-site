@@ -37,7 +37,6 @@ const validTestimonial = {
   author: "Jane Doe",
   role: "CTO",
   company: "Example Client Ltd",
-  date: "2025-07",
 };
 
 function issuePaths(result: {
@@ -218,15 +217,6 @@ describe("testimonialDocumentSchema", () => {
     });
     expect(result.success).toBe(false);
     expect(issuePaths(result)).toContain("author");
-  });
-
-  it("rejects an invalid date", () => {
-    const result = testimonialDocumentSchema.safeParse({
-      ...validTestimonial,
-      date: "July 2025",
-    });
-    expect(result.success).toBe(false);
-    expect(issuePaths(result)).toContain("date");
   });
 });
 
