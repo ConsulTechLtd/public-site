@@ -209,8 +209,9 @@ commit or push.
       section machinery shared with the home page (`components/sections.tsx`)
 - [x] Owner tweak round 1 (2026-12-26): medallion ring removed (logo kept at
       size); facts chip "Manchester office address" -> "Manchester based"
-- [ ] Owner dev-mode review and tweak round (card density, chapter order);
-      commit and push only after sign-off
+- [x] Owner dev-mode review and tweak rounds (2026-12-26: logo kept at size,
+      "Manchester based" chip, team-page chapters, name/role heading);
+      committed and pushed after sign-off (eb8bab5), CI and Pages deploy green
 
 ## Awaiting owner input (not blocking Tasks 1–4)
 
