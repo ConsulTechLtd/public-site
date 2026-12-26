@@ -37,7 +37,7 @@ content/
   site.json          company facts, contact, socials, legal   -> you fill in
   brand.json         brand colours + font tokens              -> you fill in
   profile.md         your name/role/tagline + biography       -> you (or I draft from your CV)
-  company.md         company narrative: tagline, quote, story -> owner-supplied 2026-12-23
+  company.md         company narrative: tagline, quote, story  -> owner-supplied; principles + facts added 2026-12-26
   services.json      service descriptions                     -> drafted, you review
   portfolio/         one .md per case study                   -> 8 real; add more anytime
   testimonials/      one .md per testimonial                  -> 1 real; more coming
@@ -92,7 +92,9 @@ Brand tokens, consumed by the Tailwind theme in Task 5.
 
 Frontmatter holds your identity; the Markdown body is your biography, rendered
 on the Meet the team page (`/about`). Rewritten 2026-12-23 as a personal,
-first-person story from owner-supplied material.
+first-person story from owner-supplied material. Since 2026-12-26 the body is
+split on `##` headings into chapters, each opened with the same gold-bar
+heading as the home page, so start a new chapter with `## Your heading`.
 
 | Frontmatter field | Notes                                                                                                                                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -101,7 +103,7 @@ first-person story from owner-supplied material.
 | `location`        | e.g. `"Manchester, UK"`                                                                                                                                                                                 |
 | `tagline`         | One sentence: what you do, and for whom                                                                                                                                                                 |
 | `headshot`        | Optional path, e.g. `"/brand/headshot.jpg"`: drop the file in `public/brand/` and set the path here; the team page then renders it as a circular portrait. `null` for now (shoot pending)               |
-| `certifications`  | Optional list of `{ name, issuer, year }`; rendered muted on `/about`. Keep it short.                                                                                                                   |
+| `certifications`  | Optional list of `{ name, issuer, year }`; rendered as chips on `/about`. Keep it short.                                                                                                                |
 | `links`           | Optional list of `{ label, url }`: personal profiles (e.g. your own LinkedIn and GitHub), rendered muted under "Find me on" on `/about`. The company's socials live in `site.json`; these are personal. |
 
 Send me the CV and I will draft the body from it; you approve and edit.
@@ -109,11 +111,13 @@ Send me the CV and I will draft the body from it; you approve and edit.
 ### `content/company.md`
 
 The company narrative rendered on the home page. Frontmatter: `tagline` (the
-hero promise line under the company name) and `quote` (the founder pull
-quote). The Markdown body carries the story (Roman consuls, curule chair,
-founding), how we work (values), and the company facts (registered, insured,
-Manchester, growth plans). Owner-supplied 2026-12-23; edit freely, both the
-build and CI schema-check it.
+hero promise line under the company name), `quote` (the founder pull quote),
+`principles` (a list of `{ title, text }` cards under "How we work") and
+`facts` (short chips above the company section, e.g. "UK registered limited
+company"). The Markdown body carries the story (Roman consuls, curule chair,
+founding) and the company prose; each `##` heading becomes a chapter on the
+home page. Owner-supplied 2026-12-23, reshaped 2026-12-26 for scannability;
+edit freely, both the build and CI schema-check it.
 
 ### `content/portfolio/<slug>.md`
 

@@ -183,6 +183,35 @@ a Consul Tech Ltd YouTube channel, embed on the team page with transcript,
 link the channel in the footer); blog tabled for now (owner 2026-12-23: too
 much work); OG share image from the headshot once it exists.
 
+## Task 10 — Digestibility pass: chapters, cards and imagery (2026-12-26)
+
+Owner feedback: too much undigested text, especially on mobile; site needs
+imagery. Agreed approach (owner 2026-12-26): break the wall of text into
+chapters rather than cut copy; SVG/brand imagery over carousels (carousels
+rejected as an accessibility and SEO hazard); dev-mode review before any
+commit or push.
+
+- [x] Home page restructured into chapters: gold-bar section headings,
+      wider vertical rhythm, "How we work" as a 2×2 card grid and the
+      company boilerplate as a facts strip (chips), both driven by new
+      `principles` and `facts` frontmatter in `content/company.md`
+      (schema-validated; owner-editable)
+- [x] Company Markdown body split on `##` headings so each chapter renders
+      separately instead of one long prose column
+- [x] Hero imagery: the traced curule-chair logo mark enlarged inside a
+      quiet gold medallion ring (owner: use the logo itself rather than
+      new geometry); line-art service icons on the home and services
+      cards (`components/illustrations.tsx`, currentColor, theme-native)
+- [x] Home "More about how we work" link relabelled "Explore our services"
+      now that "How we work" names a home-page section
+- [x] Team page (/about) given the same chapter treatment: bio split on
+      "##" headings into gold-bar chapters, credentials restyled as chips;
+      section machinery shared with the home page (`components/sections.tsx`)
+- [x] Owner tweak round 1 (2026-12-26): medallion ring removed (logo kept at
+      size); facts chip "Manchester office address" -> "Manchester based"
+- [ ] Owner dev-mode review and tweak round (card density, chapter order);
+      commit and push only after sign-off
+
 ## Awaiting owner input (not blocking Tasks 1–4)
 
 Full format spec, examples and hand-over options:

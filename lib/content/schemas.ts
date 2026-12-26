@@ -169,12 +169,26 @@ export const companyFrontmatterSchema = z.object({
   tagline: z.string().min(1),
   /** Founder pull quote, shown in the quote band on the home page. */
   quote: z.string().min(1),
+  /** "How we work" cards on the home page: a bold lead-in and a sentence. */
+  principles: z
+    .array(
+      z.object({
+        title: z.string().min(1),
+        text: z.string().min(1),
+      }),
+    )
+    .min(1, "add at least one principle")
+    .optional(),
+  /** Short facts for the strip above the company section on the home page,
+   * e.g. "UK registered limited company". Keep each to a few words. */
+  facts: z.array(z.string().min(1)).optional(),
 });
 
 export type CompanyFrontmatter = z.infer<typeof companyFrontmatterSchema>;
 
 export type Company = CompanyFrontmatter & {
-  /** Markdown body: story, how we work, company facts. Rendered on home. */
+  /** Markdown body: the story and company prose. Rendered on home; the
+   * principles and facts render as cards and a strip from frontmatter. */
   body: string;
 };
 

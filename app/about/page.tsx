@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Prose } from "@/components/prose";
-import { loadProfile, loadSite, renderMarkdown } from "@/lib/content";
+import {
+  SectionHeading,
+  sectionId,
+  splitSections,
+} from "@/components/sections";
+import { loadProfile, loadSite } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Meet the team",
@@ -12,15 +17,22 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const profile = loadProfile();
   const site = loadSite();
+  // The bio is split on "##" headings into chapters (owner feedback
+  // 2026-12-26: the full-length story reads as a wall of text otherwise).
+  // Text before the first heading renders as the chapter-less intro.
+  const sections = splitSections(profile.body);
   return (
     <div>
       <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
         Meet the team
       </h1>
-      <p className="mt-1 text-muted-foreground">
-        {profile.name} · {profile.role} · {profile.location}
+      <p className="mt-8 text-lg sm:text-xl font-semibold tracking-tight text-primary">
+        {profile.name} · {profile.role} ·{" "}
+        <span className="whitespace-nowrap">{profile.location}</span>
       </p>
-      <p className="mt-4 max-w-prose text-lg leading-8">{profile.tagline}</p>
+      <p className="mt-2 max-w-prose text-base leading-7 text-muted-foreground">
+        {profile.tagline}
+      </p>
 
       {/* Headshot slot: renders once the owner drops a photo into
           /public/brand and sets `headshot` in content/profile.md. */}
@@ -36,7 +48,27 @@ export default function AboutPage() {
         </div>
       )}
 
-      <Prose className="mt-8" html={renderMarkdown(profile.body)} />
+      <div className="mt-8 flex flex-col gap-12">
+        {sections.map((section) =>
+          section.heading ? (
+            <section
+              key={section.heading}
+              aria-labelledby={sectionId(section.heading)}
+            >
+              <SectionHeading id={sectionId(section.heading)}>
+                {section.heading}
+              </SectionHeading>
+              <Prose className="mt-4" html={section.html} />
+            </section>
+          ) : (
+            <Prose
+              key="intro"
+              className="[&_p:first-of-type]:mt-0"
+              html={section.html}
+            />
+          ),
+        )}
+      </div>
 
       {profile.links && profile.links.length > 0 && (
         <section className="mt-12 max-w-prose">
@@ -64,10 +96,13 @@ export default function AboutPage() {
           <h2 className="text-sm font-medium text-muted-foreground">
             Certifications
           </h2>
-          <ul className="mt-2 flex flex-col gap-1 text-sm text-muted-foreground">
+          <ul className="mt-3 flex flex-wrap gap-2">
             {profile.certifications.map((certification) => (
-              <li key={`${certification.name}-${certification.year}`}>
-                {certification.name}, {certification.issuer},{" "}
+              <li
+                key={`${certification.name}-${certification.year}`}
+                className="rounded-full border px-3 py-1 text-xs font-medium"
+              >
+                {certification.name} · {certification.issuer},{" "}
                 {certification.year}
               </li>
             ))}

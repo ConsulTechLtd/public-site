@@ -1,7 +1,20 @@
 ---
-_comment: "Company narrative (owner-supplied 2026-12-23). The home page renders the tagline and quote from here; the Markdown body becomes the story, how-we-work and company sections. Edit freely; schema-validated at build and CI."
+_comment: "Company narrative (owner-supplied 2026-12-23; reshaped 2026-12-26 for scannability). The home page renders the tagline and quote from here; `principles` become the How-we-work cards and `facts` the company facts strip, both editable below; the Markdown body is the story and company prose. Schema-validated at build and CI."
 tagline: "Specialist software engineering and technical leadership for the hard, critical missions. Manchester based, proudly small, and gone by the time you stop needing us."
 quote: "We are named after the Consuls of Republican Rome. A Consul was brought in when the crisis was real, they sorted out the mess, and then they stood down again. Big consultancies send platoons of regulars; we are the special forces sent for the hard, niche, critical missions. You bring us in for the problem that actually matters, we fix it properly, and we leave you stronger. No contract for life, no power grabs, just the best people for the job."
+principles:
+  - title: "Simple but damn good."
+    text: "We prefer low-complexity solutions built to last. If a simple thing will do, we build the simple thing and build it well."
+  - title: "We stand by the code."
+    text: "Everything we ship is ours to maintain, so it ships tested, documented and understood."
+  - title: "The full suite."
+    text: "We communicate, plan, conceptualise, manage, coach, mentor, research, and investigate. We are engineers who consult and consultants who code. There are no code monkeys here."
+  - title: "Local, and proud of it."
+    text: "Based in Manchester, on site across Manchester central and Greater Manchester, and happy to travel for the right mission."
+facts:
+  - "UK registered limited company"
+  - "Manchester based"
+  - "Insured and compliant"
 ---
 
 ## Our story
@@ -22,24 +35,10 @@ The logo is a curule chair, the seat the Consuls governed from. It seemed only
 right that the mark on the website is a very old, very serious chair with a
 strong sense of duty.
 
-## How we work
-
-- **Simple but damn good.** We prefer low-complexity solutions built to last.
-  If a simple thing will do, we build the simple thing and build it well.
-- **We stand by the code.** Everything we ship is ours to maintain, so it
-  ships tested, documented and understood.
-- **The full suite.** We communicate, plan, conceptualise, manage, coach,
-  mentor, research, and investigate. We are engineers who consult and
-  consultants who code. There are no code monkeys here.
-- **Local, and proud of it.** Based in Manchester, on site across Manchester
-  central and Greater Manchester, and happy to travel for the right mission.
-
 ## The company
 
-We are a UK registered limited company with a Manchester office address,
-insured and compliant, with all the paperwork you would expect from a
-professional services consultancy. You are dealing with a professional company,
-not a freelancer, even though today that company is, famously, one person.
+You are dealing with a professional company, not a freelancer, even though
+today that company is, famously, one person.
 
 That person is Armin, our Principal Consultant. How he got here, and who he is
 outside the code, is on the [Meet the team](/about) page. The plan is to grow

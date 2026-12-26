@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ServiceIcon } from "@/components/illustrations";
 import { loadServices } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -23,7 +24,13 @@ export default function ServicesPage() {
       <ul className="mt-8 grid gap-4">
         {services.map((service) => (
           <li key={service.slug} className="rounded-lg bg-surface p-6">
-            <h2 className="text-lg font-semibold">{service.title}</h2>
+            <div className="flex items-center gap-3">
+              <ServiceIcon
+                slug={service.slug}
+                className="h-6 w-6 shrink-0 text-accent"
+              />
+              <h2 className="text-lg font-semibold">{service.title}</h2>
+            </div>
             <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
               {service.summary}
             </p>
